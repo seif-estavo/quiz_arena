@@ -1,4 +1,33 @@
 class InputValidators {
+  static String? validatePlayerName(String? value, List<String> playerNames) {
+    final name = value?.trim().toLowerCase() ?? '';
+    if (name.isEmpty) {
+      return 'Player name is required';
+    }
+    final matches = playerNames.where(
+      (playerName) => playerName.trim().toLowerCase() == name,
+    );
+    if (matches.length > 1) {
+      return 'Each player needs a different name';
+    }
+    return null;
+  }
+
+  static String? validateSelection(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Choose an option';
+    }
+    return null;
+  }
+
+  static String? validateQuestionCount(String? value) {
+    final count = int.tryParse(value?.trim() ?? '');
+    if (count == null || count < 5 || count > 50) {
+      return 'Enter a whole number from 5 to 50';
+    }
+    return null;
+  }
+
   static String? validateNickname(String? value) {
     final nickname = value?.trim() ?? '';
     if (nickname.length < 3 || nickname.length > 15) {
