@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../data/mock/sample_game_options.dart';
 import '../../logic/input_validators.dart';
+import '../../theme/app_spacing.dart';
+import '../widgets/page_body.dart';
 
 class CreateChallengeScreen extends StatefulWidget {
   const CreateChallengeScreen({super.key});
@@ -39,11 +41,14 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Create challenge')),
-      body: SafeArea(
+      body: PageBody(
+        isForm: true,
         child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.of(context).small),
           child: Form(
             key: _formKey,
             child: Column(
+              spacing: AppSpacing.of(context).medium,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TextFormField(

@@ -4,8 +4,12 @@ import '../../data/mock/sample_game_options.dart';
 import '../../logic/input_validators.dart';
 import '../../models/game_mode.dart';
 import '../../models/game_setup.dart';
+import '../../theme/app_spacing.dart';
 import '../game/question_screen.dart';
+import '../game/turn_handoff_screen.dart';
+import '../widgets/page_body.dart';
 import '../widgets/player_names_editor.dart';
+import '../widgets/voice_help_button.dart';
 
 class GameSetupScreen extends StatefulWidget {
   const GameSetupScreen({super.key, this.mode = GameMode.solo});
@@ -43,7 +47,9 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (context) => QuestionScreen(setup: setup),
+          builder: (context) => widget.mode == GameMode.passAndPlay
+              ? TurnHandoffScreen(setup: setup)
+              : QuestionScreen(setup: setup),
         ),
       );
     }
@@ -62,17 +68,21 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: const [VoiceHelpButton()],
         title: Text(
           widget.mode == GameMode.solo
               ? 'Solo game setup'
               : 'Pass-and-play setup',
         ),
       ),
-      body: SafeArea(
+      body: PageBody(
+        isForm: true,
         child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.of(context).small),
           child: Form(
             key: _formKey,
             child: Column(
+              spacing: AppSpacing.of(context).medium,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 DropdownButtonFormField<String>(

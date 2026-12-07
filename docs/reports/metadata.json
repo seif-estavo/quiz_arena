@@ -1,0 +1,23 @@
+{
+  "project": "Quiz Arena",
+  "subtitle": "Trivia Challenge Platform",
+  "milestone": "MS1 — UI Layout",
+  "university": "Ain Shams University",
+  "faculty": "Faculty of Engineering",
+  "course": "Mobile Programming",
+  "course_codes": "CSE431 & CSE442",
+  "term": "Fall 2026",
+  "instructor": "Dr. Niveen Nasr El-Den",
+  "teaching_assistant": "Eng. Nada Wagdy",
+  "students": [
+    {"name": "Seif Eldeen Ibrahim", "id": "22p0023"},
+    {"name": "Yousif Hisham", "id": "22p0008"}
+  ],
+  "logo": "assets/ain-shams-engineering-logo.png",
+  "logo_source": "https://eng.asu.edu.eg/public/ext/images/en_logo.png",
+  "course_sources": [
+    "lecs/Lec1-Module_1_Intro_to_Mobile_Programming.pdf, PDF page 2: instructor and course",
+    "labs-explain/CSE431 Lab 1 - Dart Foundations.pdf, PDF page 1: faculty, university and TA",
+    "User-supplied project specification: CSE431 & CSE442, Fall 2026, Option 2"
+  ]
+}

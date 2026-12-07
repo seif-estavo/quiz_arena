@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../data/mock/sample_challenges.dart';
+import '../../theme/app_spacing.dart';
 import '../widgets/challenge_tile.dart';
+import '../widgets/page_body.dart';
 import 'challenge_details_screen.dart';
 import 'create_challenge_screen.dart';
 
@@ -39,8 +41,9 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
           ),
         ],
       ),
-      body: SafeArea(
+      body: PageBody(
         child: Column(
+          spacing: AppSpacing.of(context).medium,
           children: [
             Row(
               children: [

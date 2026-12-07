@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/page_body.dart';
+import '../widgets/page_list.dart';
+
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.onToggleTheme});
 
@@ -11,8 +14,8 @@ class SettingsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: SafeArea(
-        child: ListView(
+      body: PageBody(
+        child: PageList(
           children: [
             Text('Appearance', style: theme.textTheme.titleLarge),
             SwitchListTile(

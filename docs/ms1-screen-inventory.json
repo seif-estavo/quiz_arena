@@ -1,0 +1,247 @@
+[
+  {
+    "id": "splash",
+    "title": "Splash",
+    "file": "views/splash/splash_screen.dart",
+    "components": "CircleAvatar, Icon, Text, CircularProgressIndicator, ElevatedButton",
+    "behavior": "Continue opens Login; startup navigation remains a preview."
+  },
+  {
+    "id": "login",
+    "title": "Login",
+    "file": "views/auth/login_screen.dart",
+    "components": "Form, TextFormField, TextEditingController, buttons",
+    "behavior": "Registration/recovery/guest navigation; credentials validated locally."
+  },
+  {
+    "id": "register",
+    "title": "Registration",
+    "file": "views/auth/register_screen.dart",
+    "components": "Form, four controllers, validators",
+    "behavior": "Nickname/email/password/confirmation; no account created."
+  },
+  {
+    "id": "recovery",
+    "title": "Password recovery",
+    "file": "views/auth/recovery_screen.dart",
+    "components": "Form, email controller, validator, SnackBar",
+    "behavior": "Validates email; no reset email sent."
+  },
+  {
+    "id": "login_errors",
+    "title": "Login validation",
+    "file": "views/auth/login_screen.dart",
+    "components": "FormState.validate and error labels",
+    "behavior": "Empty fields rejected."
+  },
+  {
+    "id": "home",
+    "title": "Home",
+    "file": "views/home/home_screen.dart",
+    "components": "PageList, Card, ListTile, ResponsiveCardLayout",
+    "behavior": "All four modes, daily challenge, profile and rankings reachable."
+  },
+  {
+    "id": "daily",
+    "title": "Daily challenge",
+    "file": "views/home/daily_challenge_screen.dart",
+    "components": "Card, ListTile, ElevatedButton",
+    "behavior": "Sample daily challenge opens Question preview."
+  },
+  {
+    "id": "setup_solo",
+    "title": "Solo setup",
+    "file": "views/setup/game_setup_screen.dart",
+    "components": "Form, dropdowns, count controller",
+    "behavior": "Requires choices and 5\u201350 whole questions."
+  },
+  {
+    "id": "setup_pass",
+    "title": "Pass-and-play setup",
+    "file": "views/setup/game_setup_screen.dart",
+    "components": "PlayerNamesEditor, dropdown, controllers",
+    "behavior": "2\u20134 unique active player names; same shared setup screen."
+  },
+  {
+    "id": "handoff",
+    "title": "Pass-and-play handoff",
+    "file": "views/game/turn_handoff_screen.dart",
+    "components": "PageList, CircleAvatar, button",
+    "behavior": "First-player handoff preview; real turn engine is later."
+  },
+  {
+    "id": "question_solo",
+    "title": "Solo question",
+    "file": "views/game/question_screen.dart",
+    "components": "Timer, AnswerOptionsLayout, AnswerOptionTile, lifeline controls",
+    "behavior": "Preview countdown and selection survive rotation; no scoring."
+  },
+  {
+    "id": "question_pass",
+    "title": "Pass-and-play question",
+    "file": "views/game/question_screen.dart",
+    "components": "Same Question screen plus player names",
+    "behavior": "Sample question; no actual participant turns yet."
+  },
+  {
+    "id": "results",
+    "title": "Results",
+    "file": "views/results/results_screen.dart",
+    "components": "MatchRecord, Card, ListTile, navigation buttons",
+    "behavior": "Sample score and derived accuracy/time."
+  },
+  {
+    "id": "review",
+    "title": "Answer review",
+    "file": "views/results/review_screen.dart",
+    "components": "ListView.builder, AnswerReviewTile",
+    "behavior": "Question, chosen answer, correct answer, elapsed seconds."
+  },
+  {
+    "id": "rankings_global",
+    "title": "Global leaderboard",
+    "file": "views/leaderboards/leaderboards_screen.dart",
+    "components": "State bool, Row/Expanded, ListView.builder, LeaderboardRow",
+    "behavior": "Separate sample global ranking list."
+  },
+  {
+    "id": "rankings_weekly",
+    "title": "Weekly leaderboard",
+    "file": "views/leaderboards/leaderboards_screen.dart",
+    "components": "Same controls and reusable ranking rows",
+    "behavior": "Separate sample weekly list; no cloud aggregation."
+  },
+  {
+    "id": "profile",
+    "title": "Profile",
+    "file": "views/profile/profile_screen.dart",
+    "components": "Card, ListTile, navigation callbacks",
+    "behavior": "Sample identity; history/accuracy/challenges/settings links."
+  },
+  {
+    "id": "history",
+    "title": "Match history",
+    "file": "views/profile/match_history_screen.dart",
+    "components": "ListView.builder, MatchRecord",
+    "behavior": "Each sample match opens its own Results/Review."
+  },
+  {
+    "id": "accuracy",
+    "title": "Accuracy chart",
+    "file": "views/profile/accuracy_view.dart",
+    "components": "ReportingMetrics, LinearProgressIndicator, labeled scale",
+    "behavior": "Per-match 0\u2013100% bars; weighted sample overall accuracy."
+  },
+  {
+    "id": "settings",
+    "title": "Settings",
+    "file": "views/settings/settings_screen.dart",
+    "components": "SwitchListTile and theme callback",
+    "behavior": "Theme persists; speech/reminder controls are disabled previews."
+  },
+  {
+    "id": "challenges_received",
+    "title": "Received challenges",
+    "file": "views/challenges/challenges_screen.dart",
+    "components": "State/filter, ListView.builder, ChallengeTile",
+    "behavior": "Received sample list and pending/completed details."
+  },
+  {
+    "id": "challenges_sent",
+    "title": "Sent challenges",
+    "file": "views/challenges/challenges_screen.dart",
+    "components": "Same list/filter pattern",
+    "behavior": "Sent sample list; no cloud sending."
+  },
+  {
+    "id": "challenge_pending",
+    "title": "Pending challenge details",
+    "file": "views/challenges/challenge_details_screen.dart",
+    "components": "ListTile, disabled Play button",
+    "behavior": "Read-only pending preview."
+  },
+  {
+    "id": "challenge_completed",
+    "title": "Completed challenge details",
+    "file": "views/challenges/challenge_details_screen.dart",
+    "components": "ListTile, score values",
+    "behavior": "Sample participant scores; no real result comparison."
+  },
+  {
+    "id": "challenge_create",
+    "title": "Create challenge",
+    "file": "views/challenges/create_challenge_screen.dart",
+    "components": "Form, nickname/count controllers, dropdowns",
+    "behavior": "Validates recipient nickname format and setup; no lookup/send."
+  },
+  {
+    "id": "packs_personal",
+    "title": "Personal packs",
+    "file": "views/packs/packs_screen.dart",
+    "components": "State/filter, ListView.builder, Card",
+    "behavior": "Owned sample packs with Create/Edit/Details."
+  },
+  {
+    "id": "packs_community",
+    "title": "Community packs",
+    "file": "views/packs/packs_screen.dart",
+    "components": "Same filtered list and summary model",
+    "behavior": "Shared summary; download remains disconnected."
+  },
+  {
+    "id": "pack_owned",
+    "title": "Owned pack details",
+    "file": "views/packs/pack_details_screen.dart",
+    "components": "PageList, metadata and action buttons",
+    "behavior": "Edit, first-question preview and sharing layout."
+  },
+  {
+    "id": "pack_community",
+    "title": "Community pack details",
+    "file": "views/packs/pack_details_screen.dart",
+    "components": "PageList and disabled download",
+    "behavior": "No loaded question set; no fake playable download."
+  },
+  {
+    "id": "pack_create",
+    "title": "Create pack",
+    "file": "views/packs/pack_editor_screen.dart",
+    "components": "Form, private question drafts, PackQuestionEditor",
+    "behavior": "Title, add/remove questions, four unique options, one correct selector."
+  },
+  {
+    "id": "pack_create_bottom",
+    "title": "Create pack lower controls",
+    "file": "views/packs/pack_editor_screen.dart",
+    "components": "Scrollable form and Save button",
+    "behavior": "Bottom-of-form capture; Save validates only."
+  },
+  {
+    "id": "pack_edit",
+    "title": "Edit pack",
+    "file": "views/packs/pack_editor_screen.dart",
+    "components": "Optional pack constructor, initState, copied controllers",
+    "behavior": "Five fixture questions prefilled; original remains immutable."
+  },
+  {
+    "id": "pack_edit_bottom",
+    "title": "Edit pack lower controls",
+    "file": "views/packs/pack_editor_screen.dart",
+    "components": "Same scrollable form",
+    "behavior": "Last question and Save remain reachable."
+  },
+  {
+    "id": "pack_share",
+    "title": "Share pack",
+    "file": "views/packs/share_pack_screen.dart",
+    "components": "SwitchListTile, local state, SnackBar",
+    "behavior": "Visibility preview only; no publishing."
+  },
+  {
+    "id": "voice_help",
+    "title": "Voice help",
+    "file": "views/widgets/voice_help_button.dart",
+    "components": "IconButton, AlertDialog",
+    "behavior": "Main-screen voice affordance only; no microphone use or speech recognition."
+  }
+]

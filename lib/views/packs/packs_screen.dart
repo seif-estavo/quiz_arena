@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../data/mock/sample_packs.dart';
+import '../../theme/app_spacing.dart';
+import '../widgets/page_body.dart';
+import '../widgets/voice_help_button.dart';
 import 'pack_details_screen.dart';
 import 'pack_editor_screen.dart';
 
@@ -24,6 +27,7 @@ class _PacksScreenState extends State<PacksScreen> {
       appBar: AppBar(
         title: const Text('Question packs'),
         actions: [
+          const VoiceHelpButton(),
           IconButton(
             onPressed: () {
               Navigator.push(
@@ -38,8 +42,9 @@ class _PacksScreenState extends State<PacksScreen> {
           ),
         ],
       ),
-      body: SafeArea(
+      body: PageBody(
         child: Column(
+          spacing: AppSpacing.of(context).medium,
           children: [
             Row(
               children: [

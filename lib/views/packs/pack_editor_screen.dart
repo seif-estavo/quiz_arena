@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../logic/input_validators.dart';
 import '../../models/pack_question.dart';
 import '../../models/question_pack.dart';
+import '../../theme/app_spacing.dart';
 import '../widgets/pack_question_editor.dart';
+import '../widgets/page_body.dart';
 
 class PackEditorScreen extends StatefulWidget {
   const PackEditorScreen({super.key, this.pack});
@@ -69,11 +71,14 @@ class _PackEditorScreenState extends State<PackEditorScreen> {
       appBar: AppBar(
         title: Text(widget.pack == null ? 'Create pack' : 'Edit pack'),
       ),
-      body: SafeArea(
+      body: PageBody(
+        isForm: true,
         child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.of(context).small),
           child: Form(
             key: _formKey,
             child: Column(
+              spacing: AppSpacing.of(context).medium,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TextFormField(

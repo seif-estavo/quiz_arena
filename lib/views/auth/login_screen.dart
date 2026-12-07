@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../logic/input_validators.dart';
+import '../../theme/app_spacing.dart';
 import '../home/home_screen.dart';
+import '../widgets/page_body.dart';
 import 'recovery_screen.dart';
 import 'register_screen.dart';
 
@@ -47,11 +49,14 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Sign in')),
-      body: SafeArea(
+      body: PageBody(
+        isForm: true,
         child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.of(context).small),
           child: Form(
             key: _formKey,
             child: Column(
+              spacing: AppSpacing.of(context).medium,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(

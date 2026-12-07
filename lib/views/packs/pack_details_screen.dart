@@ -4,7 +4,10 @@ import '../../models/game_mode.dart';
 import '../../models/game_setup.dart';
 import '../../models/question_pack.dart';
 import '../game/question_screen.dart';
+import '../widgets/page_body.dart';
+import '../widgets/page_list.dart';
 import 'pack_editor_screen.dart';
+import 'share_pack_screen.dart';
 
 class PackDetailsScreen extends StatelessWidget {
   const PackDetailsScreen({super.key, required this.pack});
@@ -15,8 +18,8 @@ class PackDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Sample pack details')),
-      body: SafeArea(
-        child: ListView(
+      body: PageBody(
+        child: PageList(
           children: [
             Text(pack.title, style: Theme.of(context).textTheme.headlineSmall),
             ListTile(
@@ -67,10 +70,17 @@ class PackDetailsScreen extends StatelessWidget {
                       },
                 child: const Text('Edit pack'),
               ),
-              SwitchListTile(
-                title: const Text('Share with community'),
-                value: pack.isShared,
-                onChanged: null,
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => SharePackScreen(pack: pack),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.share),
+                label: const Text('Share pack'),
               ),
             ] else
               const OutlinedButton(

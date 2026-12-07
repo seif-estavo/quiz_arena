@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "build_type": "Android debug",
+  "command": "flutter build apk --debug --no-pub",
+  "apk": "build/app/outputs/flutter-apk/app-debug.apk",
+  "sha256": "c2dc3bfae282621e7b7bc45cd7fa1e807fddaf575841774764c28dc4c5bc2b31",
+  "device_id": "R5CW613LG5Z",
+  "device_smoke_status": "PASS"
+}

@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "device_id": "R5CW613LG5Z",
+  "package": "com.example.quiz_arena",
+  "captures": [
+    {
+      "id": "splash",
+      "path": "evidence/MS1/android/splash.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Quiz Arena",
+        "Test your knowledge. Challenge your friends.",
+        "Continue"
+      ]
+    },
+    {
+      "id": "login",
+      "path": "evidence/MS1/android/login.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Sign in",
+        "Welcome back to Quiz Arena",
+        "Sign in",
+        "Forgot password?",
+        "Create an account",
+        "Continue as guest"
+      ]
+    },
+    {
+      "id": "register",
+      "path": "evidence/MS1/android/register.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Back",
+        "Create account",
+        "Create account",
+        "Already have an account? Sign in"
+      ]
+    },
+    {
+      "id": "recovery",
+      "path": "evidence/MS1/android/recovery.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Back",
+        "Reset password",
+        "Enter the email address you used to register.",
+        "Send reset email",
+        "Back to sign in"
+      ]
+    },
+    {
+      "id": "home_before_toggle",
+      "path": "evidence/MS1/android/home_before_toggle.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Quiz Arena",
+        "Voice command help",
+        "Profile",
+        "Leaderboards",
+        "Toggle light and dark theme",
+        "Welcome to Quiz Arena",
+        "Current streak\n0 days \u00b7 Sample data",
+        "Daily challenge\nA fresh quiz every day",
+        "Solo\nTest your knowledge against the clock.",
+        "Pass-and-play\nTake turns with 2\u20134 players on this phone.",
+        "Challenge a friend\nCompete using the same set of questions.",
+        "Custom pack\nPlay a pack of questions created by players."
+      ]
+    },
+    {
+      "id": "home_after_toggle",
+      "path": "evidence/MS1/android/home_after_toggle.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Quiz Arena",
+        "Voice command help",
+        "Profile",
+        "Leaderboards",
+        "Toggle light and dark theme",
+        "Welcome to Quiz Arena",
+        "Current streak\n0 days \u00b7 Sample data",
+        "Daily challenge\nA fresh quiz every day",
+        "Solo\nTest your knowledge against the clock.",
+        "Pass-and-play\nTake turns with 2\u20134 players on this phone.",
+        "Challenge a friend\nCompete using the same set of questions.",
+        "Custom pack\nPlay a pack of questions created by players."
+      ]
+    },
+    {
+      "id": "profile",
+      "path": "evidence/MS1/android/profile.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Back",
+        "Profile",
+        "Voice command help",
+        "Settings",
+        "Sample player profile",
+        "QuizFan\nSample nickname",
+        "Accuracy\nView sample chart\n60%",
+        "Matches played\nView sample history\n2",
+        "Current streak\n3 days",
+        "Friend challenges\nSent and received"
+      ]
+    },
+    {
+      "id": "settings",
+      "path": "evidence/MS1/android/settings.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Back",
+        "Settings",
+        "Appearance",
+        "Dark mode\nRemember my theme choice",
+        "Voice",
+        "Read questions aloud\nRead the question and its four options",
+        "Voice answers\nAnswer using speech",
+        "Reminders",
+        "Daily challenge reminder",
+        "Streak reminder\nRemind me before my streak ends"
+      ]
+    },
+    {
+      "id": "daily",
+      "path": "evidence/MS1/android/daily.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Back",
+        "Daily challenge preview",
+        "A fresh challenge every day",
+        "General Knowledge\n10 questions \u00b7 Easy \u00b7 Sample challenge",
+        "Your daily completion and streak will appear here.",
+        "Preview daily challenge"
+      ]
+    },
+    {
+      "id": "question_preview",
+      "path": "evidence/MS1/android/question_preview.png",
+      "type": "Actual Android phone screenshot",
+      "visible_text": [
+        "Back",
+        "Question preview",
+        "Voice command help",
+        "Daily challenge \u00b7 Easy",
+        "Question 1 of 10",
+        "Time: 28 s (preview)",
+        "Score: 0",
+        "Sample question: How many sides does a triangle have?",
+        "A\nTwo",
+        "B\nThree",
+        "C\nFour",
+        "D\nFive",
+        "50/50",
+        "Skip"
+      ]
+    }
+  ],
+  "error": null,
+  "summary": "PASS: 10 actual Android screenshots. Completed captures: splash, login, register, recovery, home_before_toggle, home_after_toggle, profile, settings, daily, question_preview. No backend authentication or real game completion tested."
+}

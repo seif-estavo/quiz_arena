@@ -1,0 +1,1275 @@
+{
+  "capture_type": "Actual Flutter widget-test render, not an Android device screenshot",
+  "viewports": {
+    "phone": [
+      390,
+      844
+    ],
+    "tablet": [
+      1024,
+      768
+    ]
+  },
+  "captures": [
+    {
+      "id": "splash_phone_light",
+      "screen": "splash",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/splash_phone_light.png"
+    },
+    {
+      "id": "login_phone_light",
+      "screen": "login",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/login_phone_light.png"
+    },
+    {
+      "id": "register_phone_light",
+      "screen": "register",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/register_phone_light.png"
+    },
+    {
+      "id": "recovery_phone_light",
+      "screen": "recovery",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/recovery_phone_light.png"
+    },
+    {
+      "id": "login_errors_phone_light",
+      "screen": "login_errors",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/login_errors_phone_light.png"
+    },
+    {
+      "id": "home_phone_light",
+      "screen": "home",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/home_phone_light.png"
+    },
+    {
+      "id": "daily_phone_light",
+      "screen": "daily",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/daily_phone_light.png"
+    },
+    {
+      "id": "setup_solo_phone_light",
+      "screen": "setup_solo",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/setup_solo_phone_light.png"
+    },
+    {
+      "id": "setup_pass_phone_light",
+      "screen": "setup_pass",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/setup_pass_phone_light.png"
+    },
+    {
+      "id": "handoff_phone_light",
+      "screen": "handoff",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/handoff_phone_light.png"
+    },
+    {
+      "id": "question_solo_phone_light",
+      "screen": "question_solo",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/question_solo_phone_light.png"
+    },
+    {
+      "id": "question_pass_phone_light",
+      "screen": "question_pass",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/question_pass_phone_light.png"
+    },
+    {
+      "id": "results_phone_light",
+      "screen": "results",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/results_phone_light.png"
+    },
+    {
+      "id": "review_phone_light",
+      "screen": "review",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/review_phone_light.png"
+    },
+    {
+      "id": "rankings_global_phone_light",
+      "screen": "rankings_global",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/rankings_global_phone_light.png"
+    },
+    {
+      "id": "rankings_weekly_phone_light",
+      "screen": "rankings_weekly",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/rankings_weekly_phone_light.png"
+    },
+    {
+      "id": "profile_phone_light",
+      "screen": "profile",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/profile_phone_light.png"
+    },
+    {
+      "id": "history_phone_light",
+      "screen": "history",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/history_phone_light.png"
+    },
+    {
+      "id": "accuracy_phone_light",
+      "screen": "accuracy",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/accuracy_phone_light.png"
+    },
+    {
+      "id": "settings_phone_light",
+      "screen": "settings",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/settings_phone_light.png"
+    },
+    {
+      "id": "challenges_received_phone_light",
+      "screen": "challenges_received",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenges_received_phone_light.png"
+    },
+    {
+      "id": "challenges_sent_phone_light",
+      "screen": "challenges_sent",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenges_sent_phone_light.png"
+    },
+    {
+      "id": "challenge_pending_phone_light",
+      "screen": "challenge_pending",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenge_pending_phone_light.png"
+    },
+    {
+      "id": "challenge_completed_phone_light",
+      "screen": "challenge_completed",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenge_completed_phone_light.png"
+    },
+    {
+      "id": "challenge_create_phone_light",
+      "screen": "challenge_create",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenge_create_phone_light.png"
+    },
+    {
+      "id": "packs_personal_phone_light",
+      "screen": "packs_personal",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/packs_personal_phone_light.png"
+    },
+    {
+      "id": "packs_community_phone_light",
+      "screen": "packs_community",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/packs_community_phone_light.png"
+    },
+    {
+      "id": "pack_owned_phone_light",
+      "screen": "pack_owned",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_owned_phone_light.png"
+    },
+    {
+      "id": "pack_community_phone_light",
+      "screen": "pack_community",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_community_phone_light.png"
+    },
+    {
+      "id": "pack_create_phone_light",
+      "screen": "pack_create",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_create_phone_light.png"
+    },
+    {
+      "id": "pack_create_bottom_phone_light",
+      "screen": "pack_create_bottom",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_create_bottom_phone_light.png"
+    },
+    {
+      "id": "pack_edit_phone_light",
+      "screen": "pack_edit",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_edit_phone_light.png"
+    },
+    {
+      "id": "pack_edit_bottom_phone_light",
+      "screen": "pack_edit_bottom",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_edit_bottom_phone_light.png"
+    },
+    {
+      "id": "pack_share_phone_light",
+      "screen": "pack_share",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_share_phone_light.png"
+    },
+    {
+      "id": "voice_help_phone_light",
+      "screen": "voice_help",
+      "layout": "phone",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/voice_help_phone_light.png"
+    },
+    {
+      "id": "splash_phone_dark",
+      "screen": "splash",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/splash_phone_dark.png"
+    },
+    {
+      "id": "login_phone_dark",
+      "screen": "login",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/login_phone_dark.png"
+    },
+    {
+      "id": "register_phone_dark",
+      "screen": "register",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/register_phone_dark.png"
+    },
+    {
+      "id": "recovery_phone_dark",
+      "screen": "recovery",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/recovery_phone_dark.png"
+    },
+    {
+      "id": "login_errors_phone_dark",
+      "screen": "login_errors",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/login_errors_phone_dark.png"
+    },
+    {
+      "id": "home_phone_dark",
+      "screen": "home",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/home_phone_dark.png"
+    },
+    {
+      "id": "daily_phone_dark",
+      "screen": "daily",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/daily_phone_dark.png"
+    },
+    {
+      "id": "setup_solo_phone_dark",
+      "screen": "setup_solo",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/setup_solo_phone_dark.png"
+    },
+    {
+      "id": "setup_pass_phone_dark",
+      "screen": "setup_pass",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/setup_pass_phone_dark.png"
+    },
+    {
+      "id": "handoff_phone_dark",
+      "screen": "handoff",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/handoff_phone_dark.png"
+    },
+    {
+      "id": "question_solo_phone_dark",
+      "screen": "question_solo",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/question_solo_phone_dark.png"
+    },
+    {
+      "id": "question_pass_phone_dark",
+      "screen": "question_pass",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/question_pass_phone_dark.png"
+    },
+    {
+      "id": "results_phone_dark",
+      "screen": "results",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/results_phone_dark.png"
+    },
+    {
+      "id": "review_phone_dark",
+      "screen": "review",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/review_phone_dark.png"
+    },
+    {
+      "id": "rankings_global_phone_dark",
+      "screen": "rankings_global",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/rankings_global_phone_dark.png"
+    },
+    {
+      "id": "rankings_weekly_phone_dark",
+      "screen": "rankings_weekly",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/rankings_weekly_phone_dark.png"
+    },
+    {
+      "id": "profile_phone_dark",
+      "screen": "profile",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/profile_phone_dark.png"
+    },
+    {
+      "id": "history_phone_dark",
+      "screen": "history",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/history_phone_dark.png"
+    },
+    {
+      "id": "accuracy_phone_dark",
+      "screen": "accuracy",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/accuracy_phone_dark.png"
+    },
+    {
+      "id": "settings_phone_dark",
+      "screen": "settings",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/settings_phone_dark.png"
+    },
+    {
+      "id": "challenges_received_phone_dark",
+      "screen": "challenges_received",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenges_received_phone_dark.png"
+    },
+    {
+      "id": "challenges_sent_phone_dark",
+      "screen": "challenges_sent",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenges_sent_phone_dark.png"
+    },
+    {
+      "id": "challenge_pending_phone_dark",
+      "screen": "challenge_pending",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenge_pending_phone_dark.png"
+    },
+    {
+      "id": "challenge_completed_phone_dark",
+      "screen": "challenge_completed",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenge_completed_phone_dark.png"
+    },
+    {
+      "id": "challenge_create_phone_dark",
+      "screen": "challenge_create",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/challenge_create_phone_dark.png"
+    },
+    {
+      "id": "packs_personal_phone_dark",
+      "screen": "packs_personal",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/packs_personal_phone_dark.png"
+    },
+    {
+      "id": "packs_community_phone_dark",
+      "screen": "packs_community",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/packs_community_phone_dark.png"
+    },
+    {
+      "id": "pack_owned_phone_dark",
+      "screen": "pack_owned",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_owned_phone_dark.png"
+    },
+    {
+      "id": "pack_community_phone_dark",
+      "screen": "pack_community",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_community_phone_dark.png"
+    },
+    {
+      "id": "pack_create_phone_dark",
+      "screen": "pack_create",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_create_phone_dark.png"
+    },
+    {
+      "id": "pack_create_bottom_phone_dark",
+      "screen": "pack_create_bottom",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_create_bottom_phone_dark.png"
+    },
+    {
+      "id": "pack_edit_phone_dark",
+      "screen": "pack_edit",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_edit_phone_dark.png"
+    },
+    {
+      "id": "pack_edit_bottom_phone_dark",
+      "screen": "pack_edit_bottom",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_edit_bottom_phone_dark.png"
+    },
+    {
+      "id": "pack_share_phone_dark",
+      "screen": "pack_share",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/pack_share_phone_dark.png"
+    },
+    {
+      "id": "voice_help_phone_dark",
+      "screen": "voice_help",
+      "layout": "phone",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "path": "evidence/MS1/rendered/voice_help_phone_dark.png"
+    },
+    {
+      "id": "splash_tablet_light",
+      "screen": "splash",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/splash_tablet_light.png"
+    },
+    {
+      "id": "login_tablet_light",
+      "screen": "login",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/login_tablet_light.png"
+    },
+    {
+      "id": "register_tablet_light",
+      "screen": "register",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/register_tablet_light.png"
+    },
+    {
+      "id": "recovery_tablet_light",
+      "screen": "recovery",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/recovery_tablet_light.png"
+    },
+    {
+      "id": "login_errors_tablet_light",
+      "screen": "login_errors",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/login_errors_tablet_light.png"
+    },
+    {
+      "id": "home_tablet_light",
+      "screen": "home",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/home_tablet_light.png"
+    },
+    {
+      "id": "daily_tablet_light",
+      "screen": "daily",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/daily_tablet_light.png"
+    },
+    {
+      "id": "setup_solo_tablet_light",
+      "screen": "setup_solo",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/setup_solo_tablet_light.png"
+    },
+    {
+      "id": "setup_pass_tablet_light",
+      "screen": "setup_pass",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/setup_pass_tablet_light.png"
+    },
+    {
+      "id": "handoff_tablet_light",
+      "screen": "handoff",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/handoff_tablet_light.png"
+    },
+    {
+      "id": "question_solo_tablet_light",
+      "screen": "question_solo",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/question_solo_tablet_light.png"
+    },
+    {
+      "id": "question_pass_tablet_light",
+      "screen": "question_pass",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/question_pass_tablet_light.png"
+    },
+    {
+      "id": "results_tablet_light",
+      "screen": "results",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/results_tablet_light.png"
+    },
+    {
+      "id": "review_tablet_light",
+      "screen": "review",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/review_tablet_light.png"
+    },
+    {
+      "id": "rankings_global_tablet_light",
+      "screen": "rankings_global",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/rankings_global_tablet_light.png"
+    },
+    {
+      "id": "rankings_weekly_tablet_light",
+      "screen": "rankings_weekly",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/rankings_weekly_tablet_light.png"
+    },
+    {
+      "id": "profile_tablet_light",
+      "screen": "profile",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/profile_tablet_light.png"
+    },
+    {
+      "id": "history_tablet_light",
+      "screen": "history",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/history_tablet_light.png"
+    },
+    {
+      "id": "accuracy_tablet_light",
+      "screen": "accuracy",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/accuracy_tablet_light.png"
+    },
+    {
+      "id": "settings_tablet_light",
+      "screen": "settings",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/settings_tablet_light.png"
+    },
+    {
+      "id": "challenges_received_tablet_light",
+      "screen": "challenges_received",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenges_received_tablet_light.png"
+    },
+    {
+      "id": "challenges_sent_tablet_light",
+      "screen": "challenges_sent",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenges_sent_tablet_light.png"
+    },
+    {
+      "id": "challenge_pending_tablet_light",
+      "screen": "challenge_pending",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenge_pending_tablet_light.png"
+    },
+    {
+      "id": "challenge_completed_tablet_light",
+      "screen": "challenge_completed",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenge_completed_tablet_light.png"
+    },
+    {
+      "id": "challenge_create_tablet_light",
+      "screen": "challenge_create",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenge_create_tablet_light.png"
+    },
+    {
+      "id": "packs_personal_tablet_light",
+      "screen": "packs_personal",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/packs_personal_tablet_light.png"
+    },
+    {
+      "id": "packs_community_tablet_light",
+      "screen": "packs_community",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/packs_community_tablet_light.png"
+    },
+    {
+      "id": "pack_owned_tablet_light",
+      "screen": "pack_owned",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_owned_tablet_light.png"
+    },
+    {
+      "id": "pack_community_tablet_light",
+      "screen": "pack_community",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_community_tablet_light.png"
+    },
+    {
+      "id": "pack_create_tablet_light",
+      "screen": "pack_create",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_create_tablet_light.png"
+    },
+    {
+      "id": "pack_create_bottom_tablet_light",
+      "screen": "pack_create_bottom",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_create_bottom_tablet_light.png"
+    },
+    {
+      "id": "pack_edit_tablet_light",
+      "screen": "pack_edit",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_edit_tablet_light.png"
+    },
+    {
+      "id": "pack_edit_bottom_tablet_light",
+      "screen": "pack_edit_bottom",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_edit_bottom_tablet_light.png"
+    },
+    {
+      "id": "pack_share_tablet_light",
+      "screen": "pack_share",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_share_tablet_light.png"
+    },
+    {
+      "id": "voice_help_tablet_light",
+      "screen": "voice_help",
+      "layout": "tablet",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/voice_help_tablet_light.png"
+    },
+    {
+      "id": "splash_tablet_dark",
+      "screen": "splash",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/splash_tablet_dark.png"
+    },
+    {
+      "id": "login_tablet_dark",
+      "screen": "login",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/login_tablet_dark.png"
+    },
+    {
+      "id": "register_tablet_dark",
+      "screen": "register",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/register_tablet_dark.png"
+    },
+    {
+      "id": "recovery_tablet_dark",
+      "screen": "recovery",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/recovery_tablet_dark.png"
+    },
+    {
+      "id": "login_errors_tablet_dark",
+      "screen": "login_errors",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/login_errors_tablet_dark.png"
+    },
+    {
+      "id": "home_tablet_dark",
+      "screen": "home",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/home_tablet_dark.png"
+    },
+    {
+      "id": "daily_tablet_dark",
+      "screen": "daily",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/daily_tablet_dark.png"
+    },
+    {
+      "id": "setup_solo_tablet_dark",
+      "screen": "setup_solo",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/setup_solo_tablet_dark.png"
+    },
+    {
+      "id": "setup_pass_tablet_dark",
+      "screen": "setup_pass",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/setup_pass_tablet_dark.png"
+    },
+    {
+      "id": "handoff_tablet_dark",
+      "screen": "handoff",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/handoff_tablet_dark.png"
+    },
+    {
+      "id": "question_solo_tablet_dark",
+      "screen": "question_solo",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/question_solo_tablet_dark.png"
+    },
+    {
+      "id": "question_pass_tablet_dark",
+      "screen": "question_pass",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/question_pass_tablet_dark.png"
+    },
+    {
+      "id": "results_tablet_dark",
+      "screen": "results",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/results_tablet_dark.png"
+    },
+    {
+      "id": "review_tablet_dark",
+      "screen": "review",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/review_tablet_dark.png"
+    },
+    {
+      "id": "rankings_global_tablet_dark",
+      "screen": "rankings_global",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/rankings_global_tablet_dark.png"
+    },
+    {
+      "id": "rankings_weekly_tablet_dark",
+      "screen": "rankings_weekly",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/rankings_weekly_tablet_dark.png"
+    },
+    {
+      "id": "profile_tablet_dark",
+      "screen": "profile",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/profile_tablet_dark.png"
+    },
+    {
+      "id": "history_tablet_dark",
+      "screen": "history",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/history_tablet_dark.png"
+    },
+    {
+      "id": "accuracy_tablet_dark",
+      "screen": "accuracy",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/accuracy_tablet_dark.png"
+    },
+    {
+      "id": "settings_tablet_dark",
+      "screen": "settings",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/settings_tablet_dark.png"
+    },
+    {
+      "id": "challenges_received_tablet_dark",
+      "screen": "challenges_received",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenges_received_tablet_dark.png"
+    },
+    {
+      "id": "challenges_sent_tablet_dark",
+      "screen": "challenges_sent",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenges_sent_tablet_dark.png"
+    },
+    {
+      "id": "challenge_pending_tablet_dark",
+      "screen": "challenge_pending",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenge_pending_tablet_dark.png"
+    },
+    {
+      "id": "challenge_completed_tablet_dark",
+      "screen": "challenge_completed",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenge_completed_tablet_dark.png"
+    },
+    {
+      "id": "challenge_create_tablet_dark",
+      "screen": "challenge_create",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/challenge_create_tablet_dark.png"
+    },
+    {
+      "id": "packs_personal_tablet_dark",
+      "screen": "packs_personal",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/packs_personal_tablet_dark.png"
+    },
+    {
+      "id": "packs_community_tablet_dark",
+      "screen": "packs_community",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/packs_community_tablet_dark.png"
+    },
+    {
+      "id": "pack_owned_tablet_dark",
+      "screen": "pack_owned",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_owned_tablet_dark.png"
+    },
+    {
+      "id": "pack_community_tablet_dark",
+      "screen": "pack_community",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_community_tablet_dark.png"
+    },
+    {
+      "id": "pack_create_tablet_dark",
+      "screen": "pack_create",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_create_tablet_dark.png"
+    },
+    {
+      "id": "pack_create_bottom_tablet_dark",
+      "screen": "pack_create_bottom",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_create_bottom_tablet_dark.png"
+    },
+    {
+      "id": "pack_edit_tablet_dark",
+      "screen": "pack_edit",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_edit_tablet_dark.png"
+    },
+    {
+      "id": "pack_edit_bottom_tablet_dark",
+      "screen": "pack_edit_bottom",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_edit_bottom_tablet_dark.png"
+    },
+    {
+      "id": "pack_share_tablet_dark",
+      "screen": "pack_share",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/pack_share_tablet_dark.png"
+    },
+    {
+      "id": "voice_help_tablet_dark",
+      "screen": "voice_help",
+      "layout": "tablet",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "path": "evidence/MS1/rendered/voice_help_tablet_dark.png"
+    }
+  ]
+}

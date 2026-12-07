@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/mock/sample_matches.dart';
 import '../../models/game_mode.dart';
 import '../results/results_screen.dart';
+import '../widgets/page_body.dart';
 
 class MatchHistoryScreen extends StatelessWidget {
   const MatchHistoryScreen({super.key});
@@ -13,7 +14,7 @@ class MatchHistoryScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Sample match history')),
-      body: SafeArea(
+      body: PageBody(
         child: ListView.builder(
           itemCount: matches.length,
           itemBuilder: (context, index) {

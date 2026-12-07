@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../models/leaderboard_entry.dart';
+import '../../theme/app_spacing.dart';
 import '../widgets/leaderboard_row.dart';
+import '../widgets/page_body.dart';
+import '../widgets/voice_help_button.dart';
 
 class LeaderboardsScreen extends StatefulWidget {
   const LeaderboardsScreen({super.key});
@@ -30,9 +33,13 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
     final entries = _showWeekly ? _weeklyEntries : _globalEntries;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Leaderboards')),
-      body: SafeArea(
+      appBar: AppBar(
+        title: const Text('Leaderboards'),
+        actions: const [VoiceHelpButton()],
+      ),
+      body: PageBody(
         child: Column(
+          spacing: AppSpacing.of(context).medium,
           children: [
             Row(
               children: [

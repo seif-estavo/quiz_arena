@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../logic/input_validators.dart';
+import '../../theme/app_spacing.dart';
 
 class PlayerNamesEditor extends StatelessWidget {
   const PlayerNamesEditor({
@@ -17,6 +18,7 @@ class PlayerNamesEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      spacing: AppSpacing.of(context).medium,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         DropdownButtonFormField<int>(

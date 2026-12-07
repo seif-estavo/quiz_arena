@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../models/match_record.dart';
+import '../widgets/page_body.dart';
+import '../widgets/page_list.dart';
+import '../widgets/voice_help_button.dart';
 import 'review_screen.dart';
 
 class ResultsScreen extends StatelessWidget {
@@ -11,9 +14,12 @@ class ResultsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sample results')),
-      body: SafeArea(
-        child: ListView(
+      appBar: AppBar(
+        title: const Text('Sample results'),
+        actions: const [VoiceHelpButton()],
+      ),
+      body: PageBody(
+        child: PageList(
           children: [
             Card(
               child: ListTile(

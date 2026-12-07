@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../logic/input_validators.dart';
+import '../../theme/app_spacing.dart';
+import '../widgets/page_body.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -37,11 +39,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Create account')),
-      body: SafeArea(
+      body: PageBody(
+        isForm: true,
         child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.of(context).small),
           child: Form(
             key: _formKey,
             child: Column(
+              spacing: AppSpacing.of(context).medium,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TextFormField(

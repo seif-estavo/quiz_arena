@@ -1,0 +1,34 @@
+{
+  "stage": "MS1 layout submission documents prepared",
+  "scope": "UI layouts; labeled mock services remain for later milestones",
+  "analyzer": "PASS",
+  "behavior_checks": 8,
+  "render_checks_with_images": 140,
+  "extra_layout_checks": 210,
+  "android_debug_build": "PASS",
+  "android_phone_smoke": "PASS",
+  "actual_phone_screenshots": 10,
+  "validation_logs": "evidence/MS1/checks/20261207T110410Z",
+  "render_manifest": "evidence/MS1/rendered/manifest.json",
+  "phone_manifest": "evidence/MS1/android/smoke.json",
+  "word": "docs/reports/MS1_Quiz_Arena.docx",
+  "pdf": "docs/reports/MS1_Quiz_Arena.pdf",
+  "pending": [
+    "Instructor viewing access if required",
+    "Actual LMS/Teams PDF submission and receipt"
+  ],
+  "not_done": [
+    "Firebase/API/SQLite/scoring/voice/notifications (later milestones)",
+    "Repository invitations or LMS submission"
+  ],
+  "pdf_pages": 85,
+  "word_integrity": "PASS",
+  "source_snapshot_consistency": "PASS",
+  "dart_source_files": 54,
+  "pdf_sha256": "e71f1246f75456ee874c2c1ae8ba5313c88d87c4ba8fa112111de9175a607219",
+  "word_sha256": "6a66daf1b4292a94529713c86cd1b885838594ddd274d2214ede7e7480148bc3",
+  "app_stopped_after_validation": true,
+  "capture_correction_checks": "evidence/MS1/capture-correction.log",
+  "repository": "https://github.com/seif-estavo/quiz_arena",
+  "repository_visibility": "public (explicitly requested by user)"
+}

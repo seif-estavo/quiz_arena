@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../logic/reporting_metrics.dart';
 import '../../models/match_record.dart';
+import '../../theme/app_spacing.dart';
+import '../widgets/page_body.dart';
 
 class AccuracyView extends StatelessWidget {
   const AccuracyView({super.key, required this.matches});
@@ -14,7 +16,7 @@ class AccuracyView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Sample accuracy chart')),
-      body: SafeArea(
+      body: PageBody(
         child: matches.isEmpty
             ? const Center(child: Text('No match history yet.'))
             : ListView(
@@ -31,6 +33,7 @@ class AccuracyView extends StatelessWidget {
                   for (final match in matches)
                     Card(
                       child: Column(
+                        spacing: AppSpacing.of(context).medium,
                         children: [
                           ListTile(
                             title: Text(match.category),

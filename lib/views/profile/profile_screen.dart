@@ -4,6 +4,9 @@ import '../../data/mock/sample_matches.dart';
 import '../../logic/reporting_metrics.dart';
 import '../challenges/challenges_screen.dart';
 import '../settings/settings_screen.dart';
+import '../widgets/page_body.dart';
+import '../widgets/page_list.dart';
+import '../widgets/voice_help_button.dart';
 import 'accuracy_view.dart';
 import 'match_history_screen.dart';
 
@@ -22,6 +25,7 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Profile'),
         actions: [
+          const VoiceHelpButton(),
           IconButton(
             onPressed: () {
               Navigator.push(
@@ -37,8 +41,8 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        child: ListView(
+      body: PageBody(
+        child: PageList(
           children: [
             Text(
               'Sample player profile',
