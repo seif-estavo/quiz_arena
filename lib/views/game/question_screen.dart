@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import '../../data/mock/sample_matches.dart';
 import '../../models/game_mode.dart';
 import '../../models/game_setup.dart';
+import '../../models/pack_question.dart';
 import '../results/results_screen.dart';
 import '../widgets/answer_option_tile.dart';
 import '../widgets/answer_options_layout.dart';
 
 class QuestionScreen extends StatefulWidget {
-  const QuestionScreen({super.key, required this.setup});
+  const QuestionScreen({super.key, required this.setup, this.previewQuestion});
 
   final GameSetup setup;
+  final PackQuestion? previewQuestion;
 
   @override
   State<QuestionScreen> createState() => _QuestionScreenState();
@@ -24,6 +26,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final answers = widget.previewQuestion?.options ?? _answers;
+    final questionText =
+        widget.previewQuestion?.text ??
+        'Sample question: How many sides does a triangle have?';
+
     return Scaffold(
       appBar: AppBar(title: const Text('Question preview')),
       body: SafeArea(
@@ -40,15 +47,15 @@ class _QuestionScreenState extends State<QuestionScreen> {
                 children: [Text('Time: 30 s (preview)'), Text('Score: 0')],
               ),
               Text(
-                'Sample question: How many sides does a triangle have?',
+                questionText,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               AnswerOptionsLayout(
                 options: [
-                  for (var index = 0; index < _answers.length; index++)
+                  for (var index = 0; index < answers.length; index++)
                     AnswerOptionTile(
                       letter: _letters[index],
-                      answer: _answers[index],
+                      answer: answers[index],
                       isSelected: _selectedOption == index,
                       onTap: () {
                         setState(() {
@@ -71,18 +78,19 @@ class _QuestionScreenState extends State<QuestionScreen> {
                   ),
                 ],
               ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (context) =>
-                          ResultsScreen(match: SampleMatches.records.first),
-                    ),
-                  );
-                },
-                child: const Text('Preview results'),
-              ),
+              if (widget.previewQuestion == null)
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (context) =>
+                            ResultsScreen(match: SampleMatches.records.first),
+                      ),
+                    );
+                  },
+                  child: const Text('Preview results'),
+                ),
             ],
           ),
         ),

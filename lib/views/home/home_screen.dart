@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../models/game_mode.dart';
+import '../challenges/challenges_screen.dart';
 import '../leaderboards/leaderboards_screen.dart';
+import '../packs/packs_screen.dart';
 import '../profile/profile_screen.dart';
 import '../setup/game_setup_screen.dart';
 import '../widgets/mode_card.dart';
@@ -95,15 +97,31 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
-            const ModeCard(
+            ModeCard(
               icon: Icons.emoji_events,
               title: 'Challenge a friend',
               description: 'Compete using the same set of questions.',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (context) => const ChallengesScreen(),
+                  ),
+                );
+              },
             ),
-            const ModeCard(
+            ModeCard(
               icon: Icons.library_books,
               title: 'Custom pack',
               description: 'Play a pack of questions created by players.',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (context) => const PacksScreen(),
+                  ),
+                );
+              },
             ),
           ],
         ),

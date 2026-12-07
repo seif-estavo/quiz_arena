@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/mock/sample_matches.dart';
 import '../../logic/reporting_metrics.dart';
+import '../challenges/challenges_screen.dart';
 import '../settings/settings_screen.dart';
 import 'accuracy_view.dart';
 import 'match_history_screen.dart';
@@ -88,6 +89,22 @@ class ProfileScreen extends StatelessWidget {
                 leading: Icon(Icons.local_fire_department),
                 title: Text('Current streak'),
                 trailing: Text('3 days'),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.emoji_events),
+                title: const Text('Friend challenges'),
+                subtitle: const Text('Sent and received'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (context) => const ChallengesScreen(),
+                    ),
+                  );
+                },
               ),
             ),
           ],

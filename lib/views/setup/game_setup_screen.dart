@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/mock/sample_game_options.dart';
 import '../../logic/input_validators.dart';
 import '../../models/game_mode.dart';
 import '../../models/game_setup.dart';
@@ -16,15 +17,6 @@ class GameSetupScreen extends StatefulWidget {
 }
 
 class _GameSetupScreenState extends State<GameSetupScreen> {
-  // Sample categories for the layout; the API will provide these later.
-  static const _categories = [
-    'General Knowledge',
-    'Science',
-    'Sports',
-    'History',
-  ];
-  static const _difficulties = ['Easy', 'Medium', 'Hard'];
-
   final _formKey = GlobalKey<FormState>();
   final _questionCountController = TextEditingController(text: '10');
   final _playerControllers = List.generate(4, (_) => TextEditingController());
@@ -87,7 +79,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
                   initialValue: _category,
                   decoration: const InputDecoration(labelText: 'Category'),
                   isExpanded: true,
-                  items: _categories.map((category) {
+                  items: SampleGameOptions.categories.map((category) {
                     return DropdownMenuItem(
                       value: category,
                       child: Text(category),
@@ -104,7 +96,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
                   initialValue: _difficulty,
                   decoration: const InputDecoration(labelText: 'Difficulty'),
                   isExpanded: true,
-                  items: _difficulties.map((difficulty) {
+                  items: SampleGameOptions.difficulties.map((difficulty) {
                     return DropdownMenuItem(
                       value: difficulty,
                       child: Text(difficulty),

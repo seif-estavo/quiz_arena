@@ -1,4 +1,32 @@
 class InputValidators {
+  static String? validateRequiredText(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'This field is required';
+    }
+    return null;
+  }
+
+  static String? validateQuestionOption(String? value, List<String> options) {
+    final option = value?.trim().toLowerCase() ?? '';
+    if (option.isEmpty) {
+      return 'Option is required';
+    }
+    final matches = options.where(
+      (answer) => answer.trim().toLowerCase() == option,
+    );
+    if (matches.length > 1) {
+      return 'The four options must be different';
+    }
+    return null;
+  }
+
+  static String? validateCorrectOption(int? value) {
+    if (value == null || value < 0 || value > 3) {
+      return 'Choose one correct option';
+    }
+    return null;
+  }
+
   static String? validatePlayerName(String? value, List<String> playerNames) {
     final name = value?.trim().toLowerCase() ?? '';
     if (name.isEmpty) {
@@ -29,6 +57,7 @@ class InputValidators {
   }
 
   static String? validateNickname(String? value) {
+    // Length only; account-level uniqueness will be enforced with Firebase.
     final nickname = value?.trim() ?? '';
     if (nickname.length < 3 || nickname.length > 15) {
       return 'Nickname must have 3–15 characters';
