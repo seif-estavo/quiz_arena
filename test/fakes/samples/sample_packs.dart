@@ -1,5 +1,5 @@
-import '../../models/pack_question.dart';
-import '../../models/question_pack.dart';
+import 'package:quiz_arena/models/pack_question.dart';
+import 'package:quiz_arena/models/question_pack.dart';
 
 class SamplePacks {
   // Layout fixtures, not saved or downloaded player packs.

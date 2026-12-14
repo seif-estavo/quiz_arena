@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../data/mock/sample_game_options.dart';
 import '../../data/repositories/trivia_repository.dart';
+import '../../logic/game_rules.dart';
 import '../../logic/input_validators.dart';
 import '../../models/game_mode.dart';
 import '../../models/game_setup.dart';
@@ -10,7 +10,7 @@ import '../../models/trivia_category.dart';
 import '../../theme/app_spacing.dart';
 import '../../view_models/setup_view_model.dart';
 import '../game/question_screen.dart';
-import '../game/turn_handoff_screen.dart';
+import '../widgets/category_field.dart';
 import '../widgets/page_body.dart';
 import '../widgets/player_names_editor.dart';
 import '../widgets/voice_help_button.dart';
@@ -63,6 +63,7 @@ class _GameSetupFormState extends State<_GameSetupForm> {
       categoryId: _category!.id,
       difficulty: _difficulty!,
       count: count,
+      players: playerNames.isEmpty ? 1 : playerNames.length,
     );
     if (!mounted) return;
     if (questions == null) {
@@ -85,9 +86,7 @@ class _GameSetupFormState extends State<_GameSetupForm> {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (context) => widget.mode == GameMode.passAndPlay
-            ? TurnHandoffScreen(setup: setup)
-            : QuestionScreen(setup: setup),
+        builder: (context) => QuestionScreen(setup: setup),
       ),
     );
   }
@@ -124,38 +123,15 @@ class _GameSetupFormState extends State<_GameSetupForm> {
               spacing: AppSpacing.of(context).medium,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (viewModel.isLoadingCategories)
-                  const LinearProgressIndicator()
-                else if (viewModel.categories.isEmpty) ...[
-                  Text(viewModel.errorMessage ?? 'No categories found.'),
-                  OutlinedButton(
-                    onPressed: viewModel.loadCategories,
-                    child: const Text('Try again'),
-                  ),
-                ] else
-                  DropdownButtonFormField<TriviaCategory>(
-                    initialValue: _category,
-                    decoration: const InputDecoration(labelText: 'Category'),
-                    isExpanded: true,
-                    items: viewModel.categories.map((category) {
-                      return DropdownMenuItem(
-                        value: category,
-                        child: Text(category.name),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      setState(() {
-                        _category = value;
-                      });
-                    },
-                    validator: (value) =>
-                        InputValidators.validateSelection(value?.name),
-                  ),
+                CategoryField(
+                  value: _category,
+                  onChanged: (value) => setState(() => _category = value),
+                ),
                 DropdownButtonFormField<String>(
                   initialValue: _difficulty,
                   decoration: const InputDecoration(labelText: 'Difficulty'),
                   isExpanded: true,
-                  items: SampleGameOptions.difficulties.map((difficulty) {
+                  items: GameRules.difficulties.map((difficulty) {
                     return DropdownMenuItem(
                       value: difficulty,
                       child: Text(difficulty),

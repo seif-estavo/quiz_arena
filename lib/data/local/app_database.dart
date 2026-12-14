@@ -14,6 +14,7 @@ class AppDatabase {
       version: DatabaseSchema.version,
       onConfigure: DatabaseSchema.configure,
       onCreate: DatabaseSchema.create,
+      onUpgrade: DatabaseSchema.upgrade,
     );
   }
 }

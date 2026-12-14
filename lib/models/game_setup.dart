@@ -9,6 +9,7 @@ class GameSetup {
     required this.questionCount,
     List<String> playerNames = const [],
     List<TriviaQuestion> questions = const [],
+    this.matchId,
   }) : playerNames = List.unmodifiable(playerNames),
        questions = List.unmodifiable(questions);
 
@@ -18,6 +19,10 @@ class GameSetup {
   final int questionCount;
   final List<String> playerNames;
 
-  /// Loaded before the game starts. Empty in layout previews.
+  /// Set for games that may be played only once, such as a challenge.
+  final String? matchId;
+
+  /// Loaded before the game starts. In pass-and-play each player gets an
+  /// equal share, in order.
   final List<TriviaQuestion> questions;
 }

@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
-import '../../models/game_setup.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
-import 'question_screen.dart';
 
 class TurnHandoffScreen extends StatelessWidget {
-  const TurnHandoffScreen({super.key, required this.setup});
+  const TurnHandoffScreen({
+    super.key,
+    required this.playerName,
+    required this.players,
+    required this.onReady,
+  });
 
-  final GameSetup setup;
+  final String playerName;
+  final List<String> players;
+  final VoidCallback onReady;
 
   @override
   Widget build(BuildContext context) {
-    final player = setup.playerNames.isEmpty
-        ? 'Player 1'
-        : setup.playerNames.first;
     return Scaffold(
       appBar: AppBar(title: const Text('Pass the phone')),
       body: PageBody(
@@ -23,22 +25,15 @@ class TurnHandoffScreen extends StatelessWidget {
           children: [
             const CircleAvatar(child: Icon(Icons.groups)),
             Text(
-              'Your turn, $player',
+              'Your turn, $playerName',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const Text(
               'Pass the phone privately before showing the next question.',
             ),
-            Text('Players: ${setup.playerNames.join(', ')}'),
+            Text('Players: ${players.join(', ')}'),
             ElevatedButton(
-              onPressed: () {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => QuestionScreen(setup: setup),
-                  ),
-                );
-              },
+              onPressed: onReady,
               child: const Text('Ready — show question'),
             ),
           ],

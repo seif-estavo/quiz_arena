@@ -15,7 +15,7 @@ class AccuracyView extends StatelessWidget {
     final overallAccuracy = ReportingMetrics.overallAccuracyPercent(matches);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sample accuracy chart')),
+      appBar: AppBar(title: const Text('Accuracy')),
       body: PageBody(
         child: matches.isEmpty
             ? const Center(child: Text('No match history yet.'))
@@ -23,7 +23,7 @@ class AccuracyView extends StatelessWidget {
                 children: [
                   ListTile(
                     title: const Text('Overall accuracy'),
-                    subtitle: const Text('Across all sample questions'),
+                    subtitle: const Text('Across every question you played'),
                     trailing: Text('${overallAccuracy.toStringAsFixed(0)}%'),
                   ),
                   Text(

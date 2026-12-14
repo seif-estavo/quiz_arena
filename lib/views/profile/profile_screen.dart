@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../data/mock/sample_matches.dart';
-import '../../logic/reporting_metrics.dart';
 import '../../view_models/auth_view_model.dart';
+import '../../view_models/progress_view_model.dart';
 import '../challenges/challenges_screen.dart';
 import '../settings/settings_screen.dart';
 import '../widgets/page_body.dart';
@@ -12,17 +11,37 @@ import '../widgets/voice_help_button.dart';
 import 'accuracy_view.dart';
 import 'match_history_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.onToggleTheme});
 
   final VoidCallback onToggleTheme;
 
   @override
-  Widget build(BuildContext context) {
-    final accuracy = ReportingMetrics.overallAccuracyPercent(
-      SampleMatches.records,
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final playerId = context.read<AuthViewModel>().player?.id;
+    final progress = context.read<ProgressViewModel>();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => progress.load(playerId),
     );
+  }
+
+  void _open(Widget screen) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (context) => screen),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final player = context.watch<AuthViewModel>().player;
+    final progress = context.watch<ProgressViewModel>();
 
     return Scaffold(
       appBar: AppBar(
@@ -30,15 +49,8 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           const VoiceHelpButton(),
           IconButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) =>
-                      SettingsScreen(onToggleTheme: onToggleTheme),
-                ),
-              );
-            },
+            onPressed: () =>
+                _open(SettingsScreen(onToggleTheme: widget.onToggleTheme)),
             icon: const Icon(Icons.settings),
             tooltip: 'Settings',
           ),
@@ -47,10 +59,6 @@ class ProfileScreen extends StatelessWidget {
       body: PageBody(
         child: PageList(
           children: [
-            Text(
-              'Player profile (stats are samples)',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
             Card(
               child: ListTile(
                 leading: const CircleAvatar(child: Icon(Icons.person)),
@@ -64,40 +72,28 @@ class ProfileScreen extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.check_circle_outline),
                 title: const Text('Accuracy'),
-                subtitle: const Text('View sample chart'),
-                trailing: Text('${accuracy.toStringAsFixed(0)}%'),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (context) =>
-                          AccuracyView(matches: SampleMatches.records),
-                    ),
-                  );
-                },
+                subtitle: const Text('View chart'),
+                trailing: Text(
+                  '${progress.accuracyPercent.toStringAsFixed(0)}%',
+                ),
+                onTap: () => _open(AccuracyView(matches: progress.history)),
               ),
             ),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.history),
                 title: const Text('Matches played'),
-                subtitle: const Text('View sample history'),
-                trailing: Text('${SampleMatches.records.length}'),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (context) => const MatchHistoryScreen(),
-                    ),
-                  );
-                },
+                subtitle: const Text('View history'),
+                trailing: Text('${progress.history.length}'),
+                onTap: () =>
+                    _open(MatchHistoryScreen(matches: progress.history)),
               ),
             ),
-            const Card(
+            Card(
               child: ListTile(
-                leading: Icon(Icons.local_fire_department),
-                title: Text('Current streak'),
-                trailing: Text('3 days'),
+                leading: const Icon(Icons.local_fire_department),
+                title: const Text('Current streak'),
+                trailing: Text('${progress.streak} days'),
               ),
             ),
             Card(
@@ -106,14 +102,7 @@ class ProfileScreen extends StatelessWidget {
                 title: const Text('Friend challenges'),
                 subtitle: const Text('Sent and received'),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (context) => const ChallengesScreen(),
-                    ),
-                  );
-                },
+                onTap: () => _open(const ChallengesScreen()),
               ),
             ),
           ],

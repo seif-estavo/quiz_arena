@@ -1,9 +1,9 @@
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
-/// The tables of the local database, version 1.
+/// The tables of the local database, version 2.
 /// Times are stored as milliseconds since 1970.
 class DatabaseSchema {
-  static const version = 1;
+  static const version = 2;
 
   /// SQLite ignores foreign keys unless each connection turns them on.
   static Future<void> configure(Database db) =>
@@ -14,6 +14,16 @@ class DatabaseSchema {
   static Future<void> create(Database db, int version) async {
     for (final statement in _statements) {
       await db.execute(statement);
+    }
+  }
+
+  /// Version 2 added the upload mark of shared packs.
+  static Future<void> upgrade(Database db, int from, int to) async {
+    if (from < 2) {
+      await db.execute(
+        'ALTER TABLE question_packs '
+        'ADD COLUMN needs_upload INTEGER NOT NULL DEFAULT 0',
+      );
     }
   }
 
@@ -52,7 +62,8 @@ class DatabaseSchema {
       author_nickname TEXT NOT NULL,
       title TEXT NOT NULL,
       is_shared INTEGER NOT NULL DEFAULT 0,
-      updated_at INTEGER NOT NULL
+      updated_at INTEGER NOT NULL,
+      needs_upload INTEGER NOT NULL DEFAULT 0
     )''',
     '''
     CREATE TABLE pack_questions(

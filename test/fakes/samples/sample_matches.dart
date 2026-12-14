@@ -1,6 +1,6 @@
-import '../../models/game_mode.dart';
-import '../../models/match_answer.dart';
-import '../../models/match_record.dart';
+import 'package:quiz_arena/models/game_mode.dart';
+import 'package:quiz_arena/models/match_answer.dart';
+import 'package:quiz_arena/models/match_record.dart';
 
 class SampleMatches {
   // Layout fixtures only. These are not completed or saved player games.

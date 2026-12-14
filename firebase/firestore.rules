@@ -33,5 +33,92 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/nicknames/$(request.resource.data.nicknameKey))
             .data.uid == uid;
     }
+
+    // Best score per player on each board. Scores are reported by the app, so
+    // the rules can limit their range but cannot prove they were earned.
+    match /leaderboards/{board}/entries/{uid} {
+      function validEntry() {
+        return board.matches('^(global|week-[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+          && request.resource.data.keys().hasOnly(['nickname', 'score', 'matchId'])
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          // 50 questions at 300 points each.
+          && request.resource.data.score <= 15000
+          && request.resource.data.nickname == get(
+              /databases/$(database)/documents/users/$(uid)).data.nickname;
+      }
+
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && validEntry();
+      // Only a better score replaces the saved one, so a repeated or late
+      // upload changes nothing.
+      allow update: if request.auth != null && request.auth.uid == uid
+        && validEntry()
+        && request.resource.data.score > resource.data.score;
+    }
+
+    // Shared question packs. Only the owner writes, and an older copy cannot
+    // replace a newer one. Rules cannot loop over the questions, so each
+    // reader checks them again.
+    match /packs/{packId} {
+      function validPack() {
+        return request.resource.data.keys().hasOnly(
+              ['ownerUid', 'authorNickname', 'title', 'questions', 'updatedAt'])
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.authorNickname == get(
+              /databases/$(database)/documents/users/$(request.auth.uid))
+              .data.nickname
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 60
+          && request.resource.data.questions is list
+          && request.resource.data.questions.size() > 0
+          && request.resource.data.questions.size() <= 50
+          && request.resource.data.updatedAt is int;
+      }
+
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && validPack();
+      allow update: if request.auth != null && validPack()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.updatedAt > resource.data.updatedAt;
+      allow delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /challenges/{challengeId} {
+      function nicknameOf(uid) {
+        return get(/databases/$(database)/documents/users/$(uid)).data.nickname;
+      }
+
+      allow read: if request.auth != null
+        && request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.participants
+            == [request.resource.data.fromUid, request.resource.data.toUid]
+        && request.resource.data.fromName == nicknameOf(request.auth.uid)
+        && request.resource.data.toName
+            == nicknameOf(request.resource.data.toUid)
+        && request.resource.data.questions is list
+        && request.resource.data.questions.size() > 0
+        && request.resource.data.questions.size() <= 50
+        && request.resource.data.results == {};
+      // A player adds their own result once and changes nothing else, so only
+      // the first completed attempt counts.
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['results'])
+        && request.resource.data.results.diff(resource.data.results)
+            .affectedKeys().hasOnly([request.auth.uid])
+        && !(request.auth.uid in resource.data.results)
+        && request.resource.data.results[request.auth.uid].score is int
+        && request.resource.data.results[request.auth.uid].score >= 0
+        && request.resource.data.results[request.auth.uid].score <= 15000
+        && request.resource.data.results[request.auth.uid].seconds is int;
+    }
   }
 }

@@ -4,12 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:quiz_arena/data/repositories/auth_repository.dart';
+import 'package:quiz_arena/data/repositories/challenge_repository.dart';
+import 'package:quiz_arena/data/repositories/leaderboard_repository.dart';
+import 'package:quiz_arena/data/repositories/pack_repository.dart';
 import 'package:quiz_arena/data/repositories/player_repository.dart';
 import 'package:quiz_arena/data/repositories/profile_repository.dart';
 import 'package:quiz_arena/data/repositories/trivia_repository.dart';
 import 'package:quiz_arena/models/player.dart';
 import 'package:quiz_arena/view_models/auth_view_model.dart';
+import 'package:quiz_arena/view_models/progress_view_model.dart';
 
+import 'fake_cloud.dart';
 import 'fake_trivia.dart';
 
 /// Accounts kept in memory, standing in for Firebase Auth.
@@ -129,11 +134,34 @@ Widget withFakes(
   Widget child, {
   FakeAuthRepository? auth,
   FakeTriviaRepository? trivia,
+  FakeMatchRepository? matches,
+  FakeChallengeRepository? challenges,
+  FakePackRepository? packs,
+  bool signedIn = false,
 }) {
   return MultiProvider(
     providers: [
       Provider<TriviaRepository>.value(value: trivia ?? FakeTriviaRepository()),
-      ChangeNotifierProvider(create: (_) => fakeAccount(auth)),
+      Provider<LeaderboardRepository>.value(value: FakeLeaderboardRepository()),
+      Provider<ChallengeRepository>.value(
+        value: challenges ?? FakeChallengeRepository(),
+      ),
+      Provider<PackRepository>.value(value: packs ?? FakePackRepository()),
+      ChangeNotifierProvider(
+        lazy: !signedIn,
+        create: (_) {
+          if (!signedIn) return fakeAccount(auth);
+          final account = auth ?? FakeAuthRepository();
+          account.currentUser = const AuthUser(
+            uid: 'account-1',
+            nickname: 'Yousif',
+          );
+          return fakeAccount(account)..restoreSession();
+        },
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ProgressViewModel(matches ?? FakeMatchRepository()),
+      ),
     ],
     child: child,
   );

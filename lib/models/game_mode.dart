@@ -1,1 +1,1 @@
-enum GameMode { solo, passAndPlay }
+enum GameMode { solo, passAndPlay, daily, challenge, pack }

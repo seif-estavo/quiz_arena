@@ -1,4 +1,4 @@
-import '../../models/friend_challenge.dart';
+import 'package:quiz_arena/models/friend_challenge.dart';
 
 class SampleChallenges {
   // Display fixtures only; no questions have been sent to another player.

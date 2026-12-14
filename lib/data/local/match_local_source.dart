@@ -1,5 +1,6 @@
 import 'package:sqflite_sqlcipher/sqflite.dart';
 
+import '../../logic/game_rules.dart';
 import '../../models/game_mode.dart';
 import '../../models/match_answer.dart';
 import '../../models/match_record.dart';
@@ -46,7 +47,9 @@ class MatchLocalSource implements MatchRepository {
           'time_taken_seconds': answer.timeTakenSeconds,
         });
       }
-      await txn.insert('pending_scores', {'match_id': match.id});
+      if (GameRules.needsUpload(match.mode)) {
+        await txn.insert('pending_scores', {'match_id': match.id});
+      }
     });
   }
 

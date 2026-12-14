@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../data/repositories/pack_repository.dart';
 import '../../logic/input_validators.dart';
+import '../../logic/random_id.dart';
 import '../../models/pack_question.dart';
 import '../../models/question_pack.dart';
 import '../../theme/app_spacing.dart';
+import '../../view_models/auth_view_model.dart';
 import '../widgets/pack_question_editor.dart';
 import '../widgets/page_body.dart';
 
@@ -47,13 +51,34 @@ class _PackEditorScreenState extends State<PackEditorScreen> {
     question.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     FocusScope.of(context).unfocus();
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pack saving is not available yet.')),
-      );
-    }
+    if (!_formKey.currentState!.validate()) return;
+    final player = context.read<AuthViewModel>().player;
+    if (player == null) return;
+    await context.read<PackRepository>().save(
+      QuestionPack(
+        id: widget.pack?.id ?? newId(),
+        title: _titleController.text.trim(),
+        authorNickname: player.nickname,
+        questionCount: _questions.length,
+        isOwned: true,
+        isShared: widget.pack?.isShared ?? false,
+        questions: [
+          for (final draft in _questions)
+            PackQuestion(
+              text: draft.questionController.text.trim(),
+              options: [
+                for (final option in draft.optionControllers)
+                  option.text.trim(),
+              ],
+              correctOption: draft.correctOption!,
+            ),
+        ],
+      ),
+      playerId: player.id,
+    );
+    if (mounted) Navigator.pop(context);
   }
 
   @override
@@ -84,6 +109,7 @@ class _PackEditorScreenState extends State<PackEditorScreen> {
                 TextFormField(
                   controller: _titleController,
                   decoration: const InputDecoration(labelText: 'Pack title'),
+                  maxLength: 60,
                   validator: InputValidators.validateRequiredText,
                 ),
                 for (var index = 0; index < _questions.length; index++)
@@ -103,7 +129,7 @@ class _PackEditorScreenState extends State<PackEditorScreen> {
                         : null,
                   ),
                 OutlinedButton.icon(
-                  onPressed: _addQuestion,
+                  onPressed: _questions.length < 50 ? _addQuestion : null,
                   icon: const Icon(Icons.add),
                   label: const Text('Add question'),
                 ),

@@ -15,7 +15,7 @@ class ResultsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sample results'),
+        title: const Text('Results'),
         actions: const [VoiceHelpButton()],
       ),
       body: PageBody(
@@ -24,7 +24,7 @@ class ResultsScreen extends StatelessWidget {
             Card(
               child: ListTile(
                 leading: const Icon(Icons.emoji_events),
-                title: const Text('Sample final score'),
+                title: const Text('Final score'),
                 subtitle: Text('${match.score} points'),
               ),
             ),

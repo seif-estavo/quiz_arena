@@ -31,3 +31,15 @@ class FakeTriviaRepository implements TriviaRepository {
     ];
   }
 }
+
+/// Questions with the answer "Mars" first, for tests that play a game.
+List<TriviaQuestion> sampleQuestions([int count = 1]) => [
+  for (var number = 1; number <= count; number++)
+    TriviaQuestion(
+      text: 'Question number $number?',
+      category: 'Science',
+      difficulty: 'easy',
+      options: const ['Mars', 'Venus', 'Earth', 'Jupiter'],
+      correctOption: 0,
+    ),
+];

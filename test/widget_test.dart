@@ -133,4 +133,49 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('a created pack appears and can be played', (tester) async {
+    await tester.pumpWidget(withFakes(const MyApp()));
+    await _tapAndSettle(tester, find.text('Continue'));
+    await _tapAndSettle(tester, find.text('Continue as guest'));
+    await _tapAndSettle(tester, find.text('Custom pack'));
+    await _tapAndSettle(tester, find.byTooltip('Create pack'));
+
+    await tester.enterText(_field('Pack title'), 'Capitals');
+    await tester.enterText(_field('Question text'), 'Capital of Egypt?');
+    for (final (letter, city) in [
+      ('A', 'Cairo'),
+      ('B', 'Giza'),
+      ('C', 'Luxor'),
+      ('D', 'Aswan'),
+    ]) {
+      await tester.enterText(_field('Option $letter'), city);
+    }
+    await _tapAndSettle(tester, find.byType(DropdownButtonFormField<int>));
+    await _tapAndSettle(tester, find.text('Option A').last);
+    await _tapAndSettle(tester, find.text('Save pack'));
+
+    await _tapAndSettle(tester, find.text('Capitals'));
+    await _tapAndSettle(tester, find.text('Play pack'));
+    await _tapAndSettle(tester, find.text('Cairo'));
+    await _tapAndSettle(tester, find.text('Finish'));
+
+    expect(find.text('Final score'), findsOneWidget);
+  });
+
+  testWidgets('the daily challenge can be played once', (tester) async {
+    await tester.pumpWidget(withFakes(const MyApp()));
+    await _tapAndSettle(tester, find.text('Continue'));
+    await _tapAndSettle(tester, find.text('Continue as guest'));
+    await _tapAndSettle(tester, find.text('Daily challenge'));
+
+    await _tapAndSettle(tester, find.text('Play today’s challenge'));
+    await _tapAndSettle(tester, find.text('Mars'));
+    await _tapAndSettle(tester, find.text('Finish'));
+    await _tapAndSettle(tester, find.text('Back to Home'));
+
+    expect(find.text('1 day'), findsOneWidget);
+    await _tapAndSettle(tester, find.text('Daily challenge'));
+    expect(find.textContaining('Done for today'), findsOneWidget);
+  });
 }

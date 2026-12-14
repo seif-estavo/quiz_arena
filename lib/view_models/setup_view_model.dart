@@ -35,22 +35,28 @@ class SetupViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Null when the questions could not be loaded.
+  /// Loads [count] questions for each of [players]. Null when they could not
+  /// be loaded.
   Future<List<TriviaQuestion>?> fetchQuestions({
     required int categoryId,
     required String difficulty,
     required int count,
+    int players = 1,
   }) async {
     if (_isStarting) return null;
     _isStarting = true;
     _errorMessage = null;
     notifyListeners();
     try {
-      return await _trivia.getQuestions(
-        categoryId: categoryId,
-        difficulty: difficulty.toLowerCase(),
-        count: count,
-      );
+      // One request each, because the service returns at most 50.
+      return [
+        for (var player = 0; player < players; player++)
+          ...await _trivia.getQuestions(
+            categoryId: categoryId,
+            difficulty: difficulty.toLowerCase(),
+            count: count,
+          ),
+      ];
     } catch (error) {
       _errorMessage = _messageFor(error);
       return null;

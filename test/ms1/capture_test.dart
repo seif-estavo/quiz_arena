@@ -7,11 +7,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fakes/fake_account.dart';
+import '../fakes/fake_cloud.dart';
+import '../fakes/fake_trivia.dart';
+import '../fakes/samples/sample_challenges.dart';
+import '../fakes/samples/sample_matches.dart';
+import '../fakes/samples/sample_packs.dart';
 import 'font_support.dart';
 
-import 'package:quiz_arena/data/mock/sample_challenges.dart';
-import 'package:quiz_arena/data/mock/sample_matches.dart';
-import 'package:quiz_arena/data/mock/sample_packs.dart';
 import 'package:quiz_arena/models/game_mode.dart';
 import 'package:quiz_arena/models/game_setup.dart';
 import 'package:quiz_arena/theme/app_theme.dart';
@@ -56,6 +58,7 @@ GameSetup _setup([GameMode mode = GameMode.solo]) => GameSetup(
   difficulty: 'Easy',
   questionCount: 10,
   playerNames: mode == GameMode.passAndPlay ? ['Seif', 'Yousif'] : [],
+  questions: sampleQuestions(20),
 );
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
@@ -88,7 +91,11 @@ void main() {
     ),
     _Screen(
       'handoff',
-      () => TurnHandoffScreen(setup: _setup(GameMode.passAndPlay)),
+      () => const TurnHandoffScreen(
+        playerName: 'Seif',
+        players: ['Seif', 'Yousif'],
+        onReady: _noop,
+      ),
     ),
     _Screen('question_solo', () => QuestionScreen(setup: _setup())),
     _Screen(
@@ -107,7 +114,10 @@ void main() {
       (t) => _tap(t, find.text('Weekly')),
     ),
     _Screen('profile', () => const ProfileScreen(onToggleTheme: _noop)),
-    _Screen('history', () => const MatchHistoryScreen()),
+    _Screen(
+      'history',
+      () => MatchHistoryScreen(matches: SampleMatches.records),
+    ),
     _Screen('accuracy', () => AccuracyView(matches: SampleMatches.records)),
     _Screen('settings', () => const SettingsScreen(onToggleTheme: _noop)),
     _Screen('challenges_received', () => const ChallengesScreen()),
@@ -206,6 +216,10 @@ void main() {
           final boundaryKey = GlobalKey();
           await tester.pumpWidget(
             withFakes(
+              signedIn: true,
+              challenges: FakeChallengeRepository()
+                ..challenges = SampleChallenges.records,
+              packs: FakePackRepository()..saved.addAll(SamplePacks.records),
               RepaintBoundary(
                 key: boundaryKey,
                 child: MaterialApp(

@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fakes/fake_account.dart';
+import '../fakes/fake_trivia.dart';
+import '../fakes/samples/sample_packs.dart';
 import 'font_support.dart';
 
-import 'package:quiz_arena/data/mock/sample_packs.dart';
 import 'package:quiz_arena/logic/input_validators.dart';
 import 'package:quiz_arena/models/game_mode.dart';
 import 'package:quiz_arena/models/game_setup.dart';
@@ -90,61 +91,56 @@ void main() {
     },
   );
 
-  testWidgets(
-    'phone rotation preserves selected answer and preview countdown',
-    (tester) async {
-      await _mount(
-        tester,
-        QuestionScreen(
-          setup: GameSetup(
-            mode: GameMode.solo,
-            category: 'General Knowledge',
-            difficulty: 'Easy',
-            questionCount: 10,
-          ),
+  testWidgets('phone rotation keeps the timer and the chosen answer', (
+    tester,
+  ) async {
+    await _mount(
+      tester,
+      QuestionScreen(
+        setup: GameSetup(
+          mode: GameMode.solo,
+          category: 'Science',
+          difficulty: 'Easy',
+          questionCount: 1,
+          questions: sampleQuestions(),
         ),
-      );
-      await tester.tap(
-        find.byWidgetPredicate(
-          (w) => w is AnswerOptionTile && w.answer == 'Three',
-        ),
-      );
-      await tester.pump(const Duration(seconds: 2));
-      expect(find.text('Time: 28 s (preview)'), findsOneWidget);
-      final firstPortrait = tester.getTopLeft(
-        find.byType(AnswerOptionTile).at(0),
-      );
-      final secondPortrait = tester.getTopLeft(
-        find.byType(AnswerOptionTile).at(1),
-      );
-      expect(secondPortrait.dy, greaterThan(firstPortrait.dy));
-      tester.view.physicalSize = const Size(844, 390);
-      await tester.pump();
-      expect(find.text('Time: 28 s (preview)'), findsOneWidget);
-      final selected = tester.widget<AnswerOptionTile>(
-        find.byWidgetPredicate(
-          (w) => w is AnswerOptionTile && w.answer == 'Three',
-        ),
-      );
-      expect(selected.isSelected, isTrue);
-      final firstLandscape = tester.getTopLeft(
-        find.byType(AnswerOptionTile).at(0),
-      );
-      final secondLandscape = tester.getTopLeft(
-        find.byType(AnswerOptionTile).at(1),
-      );
-      expect(secondLandscape.dy, firstLandscape.dy);
-      expect(secondLandscape.dx, greaterThan(firstLandscape.dx));
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump(const Duration(seconds: 35));
-      expect(
-        tester.takeException(),
-        isNull,
-        reason: 'Timer must be cancelled on dispose',
-      );
-    },
-  );
+      ),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Time: 28 s'), findsOneWidget);
+    final tiles = find.byType(AnswerOptionTile);
+    expect(
+      tester.getTopLeft(tiles.at(1)).dy,
+      greaterThan(tester.getTopLeft(tiles.at(0)).dy),
+    );
+
+    tester.view.physicalSize = const Size(844, 390);
+    await tester.pump(const Duration(seconds: 1));
+    // The clock kept running through the rotation.
+    expect(find.text('Time: 27 s'), findsOneWidget);
+    expect(
+      tester.getTopLeft(tiles.at(1)).dy,
+      tester.getTopLeft(tiles.at(0)).dy,
+    );
+
+    final venus = find.byWidgetPredicate(
+      (w) => w is AnswerOptionTile && w.answer == 'Venus',
+    );
+    await _click(tester, venus);
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pump(const Duration(seconds: 5));
+    expect(tester.widget<AnswerOptionTile>(venus).isSelected, isTrue);
+    expect(find.text('Time: 27 s'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 35));
+    expect(
+      tester.takeException(),
+      isNull,
+      reason: 'Timer must be cancelled on dispose',
+    );
+  });
 
   testWidgets(
     'pass-and-play draft survives player-count changes and rotation',

@@ -52,12 +52,29 @@ Future<Account> _signUp() async {
   return (uid: body['localId'] as String, token: body['idToken'] as String);
 }
 
-Map<String, Object> _write(String path, Map<String, String> fields) => {
+/// The REST form of a Dart value.
+Map<String, Object> _value(Object? value) => switch (value) {
+  null => {'nullValue': 'NULL_VALUE'},
+  bool() => {'booleanValue': value},
+  int() => {'integerValue': '$value'},
+  List() => {
+    'arrayValue': {'values': value.map(_value).toList()},
+  },
+  Map() => {
+    'mapValue': {
+      'fields': {
+        for (final field in value.entries) field.key: _value(field.value),
+      },
+    },
+  },
+  _ => {'stringValue': '$value'},
+};
+
+Map<String, Object> _write(String path, Map<String, Object?> fields) => {
   'update': {
     'name': '$_documents/$path',
     'fields': {
-      for (final field in fields.entries)
-        field.key: {'stringValue': field.value},
+      for (final field in fields.entries) field.key: _value(field.value),
     },
   },
 };
@@ -154,6 +171,124 @@ void main() {
 
         expect(own, 200);
         expect(other, 403);
+      });
+
+      Future<int> score(
+        Account account,
+        int points, {
+        String board = 'global',
+        String? entry,
+        String name = 'Yousif',
+      }) => _commit(account, [
+        _write('leaderboards/$board/entries/${entry ?? account.uid}', {
+          'nickname': name,
+          'score': points,
+          'matchId': 'm1',
+        }),
+      ]);
+
+      test('only a better score replaces the saved one', () async {
+        await _claim(first, 'Yousif');
+
+        expect(await score(first, 500), 200);
+        expect(await score(first, 400), 403);
+        expect(await score(first, 500), 403);
+        expect(await score(first, 600), 200);
+        expect(await score(first, 100, board: 'week-2026-12-14'), 200);
+      });
+
+      test('a score needs your own entry, name and a sane value', () async {
+        await _claim(first, 'Yousif');
+        await _claim(second, 'Seif');
+
+        expect(await score(second, 9, entry: first.uid), 403);
+        expect(await score(first, 9, name: 'Seif'), 403);
+        expect(await score(first, 999999), 403);
+        expect(await score(first, -1), 403);
+        expect(await score(first, 9, board: 'anything'), 403);
+      });
+
+      Map<String, Object?> pack(Account owner, {int updatedAt = 1}) => {
+        'ownerUid': owner.uid,
+        'authorNickname': 'Yousif',
+        'title': 'My pack',
+        'updatedAt': updatedAt,
+        'questions': [
+          {
+            'text': 'Q?',
+            'options': ['a', 'b', 'c', 'd'],
+            'correct': 0,
+          },
+        ],
+      };
+
+      test('only the owner changes a pack, and only forwards', () async {
+        await _claim(first, 'Yousif');
+        await _claim(second, 'Seif');
+        Future<int> save(Account account, Map<String, Object?> data) =>
+            _commit(account, [_write('packs/p1', data)]);
+
+        expect(await save(first, pack(first, updatedAt: 5)), 200);
+        expect(await save(first, pack(first, updatedAt: 4)), 403);
+        expect(await save(first, pack(first, updatedAt: 6)), 200);
+        expect(await save(second, pack(second, updatedAt: 9)), 403);
+      });
+
+      Future<int> challenge(Account from, Account to) => _commit(from, [
+        _write('challenges/c1', {
+          'fromUid': from.uid,
+          'fromName': 'Yousif',
+          'toUid': to.uid,
+          'toName': 'Seif',
+          'participants': [from.uid, to.uid],
+          'category': 'Science',
+          'difficulty': 'Easy',
+          'questions': ['q'],
+          'createdAt': 1,
+          'results': <String, Object>{},
+        }),
+      ]);
+
+      /// Adds [account]'s result, leaving the other fields alone.
+      Future<int> result(Account account, int score, {String? uid}) =>
+          _commit(account, [
+            {
+              ..._write('challenges/c1', {
+                'results': {
+                  uid ?? account.uid: {'score': score, 'seconds': 9},
+                },
+              }),
+              'updateMask': {
+                'fieldPaths': ['results.`${uid ?? account.uid}`'],
+              },
+              'currentDocument': {'exists': true},
+            },
+          ]);
+
+      test('each player answers a challenge only once', () async {
+        await _claim(first, 'Yousif');
+        await _claim(second, 'Seif');
+        expect(await challenge(first, second), 200);
+
+        expect(await result(second, 300), 200);
+        expect(await result(second, 900), 403);
+        expect(await result(first, 100), 200);
+      });
+
+      test('a challenge is closed to outsiders and other names', () async {
+        await _claim(first, 'Yousif');
+        await _claim(second, 'Seif');
+        await challenge(first, second);
+        final outsider = await _signUp();
+
+        expect(await result(outsider, 1), 403);
+        expect(await result(first, 1, uid: second.uid), 403);
+        final (status, _) = await _send(
+          'GET',
+          'http://$_firestore/v1/$_documents/challenges/c1',
+          token: outsider.token,
+        );
+        expect(status, 403);
       });
     },
   );

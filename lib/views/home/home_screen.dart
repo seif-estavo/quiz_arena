@@ -10,6 +10,7 @@ import '../widgets/mode_card.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
 import '../widgets/responsive_card_layout.dart';
+import '../widgets/streak_tile.dart';
 import '../widgets/voice_help_button.dart';
 import 'daily_challenge_screen.dart';
 
@@ -54,11 +55,7 @@ class HomeScreen extends StatelessWidget {
               'Welcome to Quiz Arena',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const ListTile(
-              leading: Icon(Icons.local_fire_department),
-              title: Text('Current streak'),
-              subtitle: Text('0 days · Sample data'),
-            ),
+            const StreakTile(),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.today),
