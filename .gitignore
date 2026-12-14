@@ -50,3 +50,6 @@ app.*.map.json
 
 # Local tools used to assemble milestone documents.
 /.tools/
+
+# Logs of scripts/run_all_tests.sh
+/test-results/
