@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../fakes/fake_account.dart';
 import 'font_support.dart';
 
 import 'package:quiz_arena/data/mock/sample_challenges.dart';
@@ -204,23 +205,25 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final boundaryKey = GlobalKey();
           await tester.pumpWidget(
-            RepaintBoundary(
-              key: boundaryKey,
-              child: MaterialApp(
-                debugShowCheckedModeBanner: false,
-                theme: dark ? AppTheme.dark : AppTheme.light,
-                routes: {'/': (_) => screen.build()},
-                onGenerateInitialRoutes: (_) => [
-                  if (![
-                    'splash',
-                    'login',
-                    'login_errors',
-                    'home',
-                    'voice_help',
-                  ].contains(screen.name))
-                    MaterialPageRoute<void>(builder: (_) => const Scaffold()),
-                  MaterialPageRoute<void>(builder: (_) => screen.build()),
-                ],
+            withAccount(
+              RepaintBoundary(
+                key: boundaryKey,
+                child: MaterialApp(
+                  debugShowCheckedModeBanner: false,
+                  theme: dark ? AppTheme.dark : AppTheme.light,
+                  routes: {'/': (_) => screen.build()},
+                  onGenerateInitialRoutes: (_) => [
+                    if (![
+                      'splash',
+                      'login',
+                      'login_errors',
+                      'home',
+                      'voice_help',
+                    ].contains(screen.name))
+                      MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+                    MaterialPageRoute<void>(builder: (_) => screen.build()),
+                  ],
+                ),
               ),
             ),
           );

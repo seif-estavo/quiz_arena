@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../logic/input_validators.dart';
 import '../../theme/app_spacing.dart';
+import '../../view_models/auth_view_model.dart';
 import '../widgets/page_body.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -18,11 +20,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordController = TextEditingController();
   final _confirmationController = TextEditingController();
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Account creation is not available yet.')),
-      );
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final auth = context.read<AuthViewModel>();
+    final created = await auth.register(
+      nickname: _nicknameController.text,
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+    if (!mounted) return;
+    if (created) {
+      // The sign-in screen receives this and opens Home.
+      Navigator.pop(context, true);
+    } else if (auth.errorMessage != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(auth.errorMessage!)));
     }
   }
 
@@ -37,6 +49,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isBusy = context.watch<AuthViewModel>().isBusy;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Create account')),
       body: PageBody(
@@ -78,9 +92,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         _passwordController.text,
                       ),
                 ),
+                const Text(
+                  'Matches you played as a guest on this phone move to your '
+                  'new account.',
+                ),
                 ElevatedButton(
-                  onPressed: _submit,
-                  child: const Text('Create account'),
+                  onPressed: isBusy ? null : _submit,
+                  child: Text(isBusy ? 'Please wait…' : 'Create account'),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(context),

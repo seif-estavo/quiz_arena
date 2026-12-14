@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../data/mock/sample_matches.dart';
 import '../../logic/reporting_metrics.dart';
+import '../../view_models/auth_view_model.dart';
 import '../challenges/challenges_screen.dart';
 import '../settings/settings_screen.dart';
 import '../widgets/page_body.dart';
@@ -20,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
     final accuracy = ReportingMetrics.overallAccuracyPercent(
       SampleMatches.records,
     );
+    final player = context.watch<AuthViewModel>().player;
 
     return Scaffold(
       appBar: AppBar(
@@ -45,14 +48,16 @@ class ProfileScreen extends StatelessWidget {
         child: PageList(
           children: [
             Text(
-              'Sample player profile',
+              'Player profile (stats are samples)',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const Card(
+            Card(
               child: ListTile(
-                leading: CircleAvatar(child: Icon(Icons.person)),
-                title: Text('QuizFan'),
-                subtitle: Text('Sample nickname'),
+                leading: const CircleAvatar(child: Icon(Icons.person)),
+                title: Text(player?.nickname ?? 'Guest'),
+                subtitle: Text(
+                  player?.isGuest ?? true ? 'Guest on this phone' : 'Signed in',
+                ),
               ),
             ),
             Card(

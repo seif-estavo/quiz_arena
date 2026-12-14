@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../view_models/auth_view_model.dart';
+import '../auth/login_screen.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
 
@@ -8,15 +11,42 @@ class SettingsScreen extends StatelessWidget {
 
   final VoidCallback onToggleTheme;
 
+  Future<void> _leave(BuildContext context) async {
+    final left = await context.read<AuthViewModel>().signOut();
+    if (!left || !context.mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => LoginScreen(onToggleTheme: onToggleTheme),
+      ),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final player = context.watch<AuthViewModel>().player;
+    final isGuest = player?.isGuest ?? true;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: PageBody(
         child: PageList(
           children: [
+            Text('Account', style: theme.textTheme.titleLarge),
+            ListTile(
+              leading: Icon(isGuest ? Icons.login : Icons.logout),
+              title: Text(
+                isGuest ? 'Sign in or create an account' : 'Sign out',
+              ),
+              subtitle: Text(
+                isGuest
+                    ? 'Playing as a guest'
+                    : 'Signed in as ${player!.nickname}',
+              ),
+              onTap: () => _leave(context),
+            ),
             Text('Appearance', style: theme.textTheme.titleLarge),
             SwitchListTile(
               title: const Text('Dark mode'),

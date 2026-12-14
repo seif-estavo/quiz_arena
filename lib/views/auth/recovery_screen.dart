@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../logic/input_validators.dart';
 import '../../theme/app_spacing.dart';
+import '../../view_models/auth_view_model.dart';
 import '../widgets/page_body.dart';
 
 class RecoveryScreen extends StatefulWidget {
@@ -15,11 +17,17 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Password reset is not available yet.')),
-      );
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final auth = context.read<AuthViewModel>();
+    final sent = await auth.sendPasswordReset(_emailController.text);
+    if (!mounted) return;
+    final message = sent
+        ? 'If an account uses that email, a reset link is on its way.'
+        : auth.errorMessage;
+    if (message != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -31,6 +39,8 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isBusy = context.watch<AuthViewModel>().isBusy;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Reset password')),
       body: PageBody(
@@ -51,8 +61,8 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                   validator: InputValidators.validateEmail,
                 ),
                 ElevatedButton(
-                  onPressed: _submit,
-                  child: const Text('Send reset email'),
+                  onPressed: isBusy ? null : _submit,
+                  child: Text(isBusy ? 'Please wait…' : 'Send reset email'),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(context),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../logic/input_validators.dart';
 import '../../theme/app_spacing.dart';
+import '../../view_models/auth_view_model.dart';
 import '../home/home_screen.dart';
 import '../widgets/page_body.dart';
 import 'recovery_screen.dart';
@@ -21,20 +23,47 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sign-in is not available yet.')),
-      );
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final auth = context.read<AuthViewModel>();
+    final signedIn = await auth.signIn(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+    _finish(auth, signedIn);
+  }
+
+  Future<void> _continueAsGuest() async {
+    final auth = context.read<AuthViewModel>();
+    _finish(auth, await auth.continueAsGuest());
+  }
+
+  Future<void> _openRegistration() async {
+    final created = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute<bool>(builder: (context) => const RegisterScreen()),
+    );
+    if (created == true && mounted) _openHome();
+  }
+
+  void _finish(AuthViewModel auth, bool succeeded) {
+    if (!mounted) return;
+    if (succeeded) {
+      _openHome();
+    } else if (auth.errorMessage != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(auth.errorMessage!)));
     }
   }
 
-  void _continueAsGuest() {
-    Navigator.pushReplacement(
+  // Removes the sign-in screens, so Back cannot return to them.
+  void _openHome() {
+    Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute<void>(
         builder: (context) => HomeScreen(onToggleTheme: widget.onToggleTheme),
       ),
+      (route) => false,
     );
   }
 
@@ -47,6 +76,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isBusy = context.watch<AuthViewModel>().isBusy;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Sign in')),
       body: PageBody(
@@ -76,33 +107,28 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: InputValidators.validatePassword,
                 ),
                 ElevatedButton(
-                  onPressed: _submit,
-                  child: const Text('Sign in'),
+                  onPressed: isBusy ? null : _submit,
+                  child: Text(isBusy ? 'Please wait…' : 'Sign in'),
                 ),
                 TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (context) => const RecoveryScreen(),
-                      ),
-                    );
-                  },
+                  onPressed: isBusy
+                      ? null
+                      : () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (context) => const RecoveryScreen(),
+                            ),
+                          );
+                        },
                   child: const Text('Forgot password?'),
                 ),
                 TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (context) => const RegisterScreen(),
-                      ),
-                    );
-                  },
+                  onPressed: isBusy ? null : _openRegistration,
                   child: const Text('Create an account'),
                 ),
                 TextButton(
-                  onPressed: _continueAsGuest,
+                  onPressed: isBusy ? null : _continueAsGuest,
                   child: const Text('Continue as guest'),
                 ),
               ],

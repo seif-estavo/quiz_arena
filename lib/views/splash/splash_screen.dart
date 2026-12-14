@@ -1,13 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../theme/app_spacing.dart';
+import '../../view_models/auth_view_model.dart';
 import '../auth/login_screen.dart';
+import '../home/home_screen.dart';
 import '../widgets/page_body.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key, required this.onToggleTheme});
 
   final VoidCallback onToggleTheme;
+
+  // A player who is still signed in goes straight to Home.
+  Future<void> _continue(BuildContext context) async {
+    final signedIn = await context.read<AuthViewModel>().restoreSession();
+    if (!context.mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => signedIn
+            ? HomeScreen(onToggleTheme: onToggleTheme)
+            : LoginScreen(onToggleTheme: onToggleTheme),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,15 +55,7 @@ class SplashScreen extends StatelessWidget {
                 ),
                 const CircularProgressIndicator(),
                 ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (context) =>
-                            LoginScreen(onToggleTheme: onToggleTheme),
-                      ),
-                    );
-                  },
+                  onPressed: () => _continue(context),
                   child: const Text('Continue'),
                 ),
               ],
