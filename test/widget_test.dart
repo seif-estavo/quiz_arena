@@ -6,6 +6,7 @@ import 'package:quiz_arena/models/trivia_category.dart';
 import 'package:quiz_arena/models/trivia_exception.dart';
 
 import 'fakes/fake_account.dart';
+import 'fakes/fake_device.dart';
 import 'fakes/fake_trivia.dart';
 
 Finder _field(String label) => find.byWidgetPredicate(
@@ -177,5 +178,22 @@ void main() {
     expect(find.text('1 day'), findsOneWidget);
     await _tapAndSettle(tester, find.text('Daily challenge'));
     expect(find.textContaining('Done for today'), findsOneWidget);
+  });
+
+  testWidgets('a question is read aloud and answered by voice', (tester) async {
+    final voice = FakeVoiceService()..heard = 'option A';
+    await tester.pumpWidget(withFakes(const MyApp(), voice: voice));
+    await _tapAndSettle(tester, find.text('Continue'));
+    await _tapAndSettle(tester, find.text('Continue as guest'));
+    await _tapAndSettle(tester, find.text('Daily challenge'));
+    await _tapAndSettle(tester, find.text('Play today’s challenge'));
+
+    expect(
+      voice.spoken.single,
+      'Which planet is red? A. Mars. B. Venus. C. Earth. D. Jupiter.',
+    );
+    await _tapAndSettle(tester, find.text('Answer by voice'));
+
+    expect(find.textContaining('Correct!'), findsOneWidget);
   });
 }

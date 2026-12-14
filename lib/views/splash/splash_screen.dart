@@ -41,11 +41,19 @@ class SplashScreen extends StatelessWidget {
               spacing: AppSpacing.of(context).medium,
               mainAxisSize: MainAxisSize.min,
               children: [
-                CircleAvatar(
-                  radius: AppSpacing.of(context).heroSize,
-                  child: Icon(
-                    Icons.quiz,
-                    size: AppSpacing.of(context).heroSize,
+                // The logo grows into place.
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(milliseconds: 900),
+                  curve: Curves.easeOutBack,
+                  builder: (context, scale, child) =>
+                      Transform.scale(scale: scale, child: child),
+                  child: CircleAvatar(
+                    radius: AppSpacing.of(context).heroSize,
+                    child: Icon(
+                      Icons.quiz,
+                      size: AppSpacing.of(context).heroSize,
+                    ),
                   ),
                 ),
                 Text('Quiz Arena', style: theme.textTheme.displaySmall),

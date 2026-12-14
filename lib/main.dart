@@ -18,6 +18,7 @@ import 'data/local/match_local_source.dart';
 import 'data/local/pack_local_source.dart';
 import 'data/local/pending_score_local_source.dart';
 import 'data/local/player_local_source.dart';
+import 'data/local/preferences_settings.dart';
 import 'data/local/preferences_source.dart';
 import 'data/local/question_local_source.dart';
 import 'data/repositories/cached_trivia_repository.dart';
@@ -32,8 +33,14 @@ import 'data/sync/sync_coordinator.dart';
 import 'firebase_options.dart';
 import 'logic/match_ids.dart';
 import 'models/game_mode.dart';
+import 'services/challenge_watcher.dart';
+import 'services/notification_router.dart';
+import 'services/notification_service.dart';
+import 'services/reminder_coordinator.dart';
+import 'services/voice_service.dart';
 import 'view_models/auth_view_model.dart';
 import 'view_models/progress_view_model.dart';
+import 'view_models/settings_view_model.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -80,6 +87,30 @@ Future<void> main() async {
     afterSave: sync.sync,
   );
 
+  final preferences = PreferencesSettings();
+  final settings = SettingsViewModel(preferences);
+  await settings.load();
+  final progress = ProgressViewModel(
+    MatchLocalSource(database),
+    afterSave: sync.sync,
+  );
+
+  final router = NotificationRouter();
+  final notifications = LocalNotificationService();
+  final openedBy = await notifications.initialise(router.open);
+  if (openedBy != null) router.open(openedBy);
+  ReminderCoordinator(notifications, settings, progress).update();
+  final watcher = ChallengeWatcher(
+    challenges: challenges,
+    notifications: notifications,
+    settings: preferences,
+    router: router,
+  );
+  // Watches the challenges of whoever is signed in.
+  FirebaseAuth.instance.authStateChanges().listen(
+    (user) => watcher.follow(user?.uid),
+  );
+
   runApp(
     MultiProvider(
       providers: [
@@ -87,12 +118,11 @@ Future<void> main() async {
         Provider<LeaderboardRepository>.value(value: leaderboards),
         Provider<ChallengeRepository>.value(value: challenges),
         Provider<PackRepository>.value(value: packs),
-        ChangeNotifierProvider(
-          create: (_) => ProgressViewModel(
-            MatchLocalSource(database),
-            afterSave: sync.sync,
-          ),
-        ),
+        Provider<VoiceService>(create: (_) => DeviceVoiceService()),
+        Provider<NotificationService>.value(value: notifications),
+        Provider<NotificationRouter>.value(value: router),
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: progress),
         ChangeNotifierProvider(
           create: (_) => AuthViewModel(
             auth: FirebaseAuthRepository(FirebaseAuth.instance),
@@ -103,6 +133,7 @@ Future<void> main() async {
       ],
       child: MyApp(
         initialThemeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+        navigatorKey: router.navigatorKey,
       ),
     ),
   );

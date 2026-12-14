@@ -10,11 +10,16 @@ import 'package:quiz_arena/data/repositories/pack_repository.dart';
 import 'package:quiz_arena/data/repositories/player_repository.dart';
 import 'package:quiz_arena/data/repositories/profile_repository.dart';
 import 'package:quiz_arena/data/repositories/trivia_repository.dart';
+import 'package:quiz_arena/services/notification_router.dart';
+import 'package:quiz_arena/services/notification_service.dart';
+import 'package:quiz_arena/services/voice_service.dart';
+import 'package:quiz_arena/view_models/settings_view_model.dart';
 import 'package:quiz_arena/models/player.dart';
 import 'package:quiz_arena/view_models/auth_view_model.dart';
 import 'package:quiz_arena/view_models/progress_view_model.dart';
 
 import 'fake_cloud.dart';
+import 'fake_device.dart';
 import 'fake_trivia.dart';
 
 /// Accounts kept in memory, standing in for Firebase Auth.
@@ -138,6 +143,8 @@ Widget withFakes(
   FakeChallengeRepository? challenges,
   FakePackRepository? packs,
   bool signedIn = false,
+  FakeVoiceService? voice,
+  FakeSettingsRepository? settings,
 }) {
   return MultiProvider(
     providers: [
@@ -147,6 +154,12 @@ Widget withFakes(
         value: challenges ?? FakeChallengeRepository(),
       ),
       Provider<PackRepository>.value(value: packs ?? FakePackRepository()),
+      Provider<VoiceService>.value(value: voice ?? FakeVoiceService()),
+      Provider<NotificationService>.value(value: FakeNotificationService()),
+      Provider<NotificationRouter>(create: (_) => NotificationRouter()),
+      ChangeNotifierProvider(
+        create: (_) => SettingsViewModel(settings ?? FakeSettingsRepository()),
+      ),
       ChangeNotifierProvider(
         lazy: !signedIn,
         create: (_) {

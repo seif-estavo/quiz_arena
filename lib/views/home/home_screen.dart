@@ -7,6 +7,7 @@ import '../packs/packs_screen.dart';
 import '../profile/profile_screen.dart';
 import '../setup/game_setup_screen.dart';
 import '../widgets/mode_card.dart';
+import '../widgets/notification_gate.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
 import '../widgets/responsive_card_layout.dart';
@@ -55,7 +56,7 @@ class HomeScreen extends StatelessWidget {
               'Welcome to Quiz Arena',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const StreakTile(),
+            const NotificationGate(child: StreakTile()),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.today),

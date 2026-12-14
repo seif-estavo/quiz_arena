@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../view_models/auth_view_model.dart';
+import '../../view_models/settings_view_model.dart';
 import '../auth/login_screen.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
@@ -28,6 +29,7 @@ class SettingsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final player = context.watch<AuthViewModel>().player;
     final isGuest = player?.isGuest ?? true;
+    final settings = context.watch<SettingsViewModel>();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -55,29 +57,30 @@ class SettingsScreen extends StatelessWidget {
               onChanged: (_) => onToggleTheme(),
             ),
             Text('Voice', style: theme.textTheme.titleLarge),
-            const SwitchListTile(
-              title: Text('Read questions aloud'),
-              subtitle: Text('Read the question and its four options'),
-              value: false,
-              onChanged: null,
+            SwitchListTile(
+              title: const Text('Read questions aloud'),
+              subtitle: const Text('Read the question and its four options'),
+              value: settings.readAloud,
+              onChanged: settings.setReadAloud,
             ),
-            const SwitchListTile(
-              title: Text('Voice answers'),
-              subtitle: Text('Answer using speech'),
-              value: false,
-              onChanged: null,
+            SwitchListTile(
+              title: const Text('Voice answers'),
+              subtitle: const Text('Answer using speech'),
+              value: settings.voiceAnswers,
+              onChanged: settings.setVoiceAnswers,
             ),
             Text('Reminders', style: theme.textTheme.titleLarge),
-            const SwitchListTile(
-              title: Text('Daily challenge reminder'),
-              value: false,
-              onChanged: null,
+            SwitchListTile(
+              title: const Text('Daily challenge reminder'),
+              subtitle: const Text('Every day at 10:00'),
+              value: settings.dailyReminder,
+              onChanged: settings.setDailyReminder,
             ),
-            const SwitchListTile(
-              title: Text('Streak reminder'),
-              subtitle: Text('Remind me before my streak ends'),
-              value: false,
-              onChanged: null,
+            SwitchListTile(
+              title: const Text('Streak reminder'),
+              subtitle: const Text('At 20:00 when your streak would end'),
+              value: settings.streakReminder,
+              onChanged: settings.setStreakReminder,
             ),
           ],
         ),

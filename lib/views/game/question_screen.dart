@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../logic/voice_commands.dart';
 import '../../models/game_mode.dart';
 import '../../models/game_setup.dart';
+import '../../services/voice_service.dart';
 import '../../theme/app_spacing.dart';
 import '../../view_models/auth_view_model.dart';
 import '../../view_models/game_view_model.dart';
 import '../../view_models/progress_view_model.dart';
+import '../../view_models/settings_view_model.dart';
 import '../results/pass_results_screen.dart';
 import '../results/results_screen.dart';
 import '../widgets/answer_option_tile.dart';
@@ -52,18 +55,88 @@ class _GameView extends StatefulWidget {
 class _GameViewState extends State<_GameView> {
   static const _letters = ['A', 'B', 'C', 'D'];
   late final GameViewModel _game;
+  late final VoiceService _voice;
   bool _leaving = false;
+  bool _isListening = false;
+
+  /// The question already handled, so it is read aloud only once.
+  String? _spokenKey;
 
   @override
   void initState() {
     super.initState();
-    _game = context.read<GameViewModel>()..addListener(_showResultsWhenDone);
+    _voice = context.read<VoiceService>();
+    _game = context.read<GameViewModel>()..addListener(_onGameChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onGameChanged());
   }
 
   @override
   void dispose() {
-    _game.removeListener(_showResultsWhenDone);
+    _game.removeListener(_onGameChanged);
+    _voice.stop();
     super.dispose();
+  }
+
+  String get _questionKey => '${_game.playerName}/${_game.session.index}';
+
+  bool get _isQuestionOpen =>
+      !_game.isFinished &&
+      !_game.isWaitingForPlayer &&
+      _game.setup.questions.isNotEmpty &&
+      !_game.session.isAnswered;
+
+  void _onGameChanged() {
+    if (!mounted) return;
+    _showResultsWhenDone();
+    if (!_isQuestionOpen) {
+      if (_spokenKey == _questionKey) _voice.stop();
+      return;
+    }
+    if (_spokenKey == _questionKey) return;
+    _spokenKey = _questionKey;
+    if (context.read<SettingsViewModel>().readAloud) _readAloud();
+  }
+
+  void _readAloud() {
+    final session = _game.session;
+    final options = [
+      for (var index = 0; index < session.question.options.length; index++)
+        if (!session.removedOptions.contains(index))
+          '${_letters[index]}. ${session.question.options[index]}.',
+    ];
+    _voice.speak('${session.question.text} ${options.join(' ')}');
+  }
+
+  Future<void> _answerByVoice() async {
+    final key = _questionKey;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _isListening = true);
+    final words = await _voice.listen();
+    if (!mounted) return;
+    setState(() => _isListening = false);
+    // Too late: the time ran out or the question changed while listening.
+    if (!_isQuestionOpen || key != _questionKey) return;
+    final session = _game.session;
+    final option = words == null
+        ? null
+        : parseSpokenAnswer(
+            words,
+            session.question.options,
+            removed: session.removedOptions,
+          );
+    if (option == null) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            words == null
+                ? 'Nothing heard. Check the microphone permission.'
+                : 'Heard “$words”. Say A, B, C, D or the answer.',
+          ),
+        ),
+      );
+      return;
+    }
+    _game.answer(option);
   }
 
   void _showResultsWhenDone() {
@@ -130,6 +203,28 @@ class _GameViewState extends State<_GameView> {
                 question.text,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
+              if (!session.isAnswered)
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: _readAloud,
+                        icon: const Icon(Icons.volume_up),
+                        label: const Text('Read aloud'),
+                      ),
+                    ),
+                    if (context.watch<SettingsViewModel>().voiceAnswers)
+                      Expanded(
+                        child: TextButton.icon(
+                          onPressed: _isListening ? null : _answerByVoice,
+                          icon: const Icon(Icons.mic),
+                          label: Text(
+                            _isListening ? 'Listening…' : 'Answer by voice',
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               AnswerOptionsLayout(
                 options: [
                   for (var index = 0; index < question.options.length; index++)

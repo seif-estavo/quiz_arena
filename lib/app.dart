@@ -5,7 +5,14 @@ import 'theme/app_theme.dart';
 import 'views/splash/splash_screen.dart';
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key, this.initialThemeMode = ThemeMode.light});
+  const MyApp({
+    super.key,
+    this.initialThemeMode = ThemeMode.light,
+    this.navigatorKey,
+  });
+
+  /// Lets a tapped notification open a screen.
+  final GlobalKey<NavigatorState>? navigatorKey;
 
   final ThemeMode initialThemeMode;
 
@@ -38,6 +45,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Quiz Arena',
+      navigatorKey: widget.navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
