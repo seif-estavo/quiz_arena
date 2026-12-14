@@ -61,6 +61,26 @@ class QuestionLocalSource {
     });
   }
 
+  /// Marks questions that were played straight from the service.
+  Future<void> markUsed(int categoryId, List<TriviaQuestion> questions) {
+    return _db.transaction((txn) async {
+      final category = await txn.query(
+        'categories',
+        where: 'id = ?',
+        whereArgs: [categoryId],
+      );
+      if (category.isEmpty) return;
+      for (final question in questions) {
+        await txn.update(
+          'cached_questions',
+          {'last_used_cycle': category.single['offline_cycle']},
+          where: 'category_id = ? AND question_text = ?',
+          whereArgs: [categoryId, question.text],
+        );
+      }
+    });
+  }
+
   /// Returns [count] questions and marks them as used.
   ///
   /// No question comes back until every cached question of its category has

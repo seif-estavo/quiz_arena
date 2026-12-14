@@ -1,5 +1,5 @@
 class SampleGameOptions {
-  // Shared layout fixtures. Categories will come from the API later.
+  // Categories here are placeholders for screens not yet connected to the API.
   static const categories = [
     'General Knowledge',
     'Science',

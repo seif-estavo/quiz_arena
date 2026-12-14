@@ -205,7 +205,7 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final boundaryKey = GlobalKey();
           await tester.pumpWidget(
-            withAccount(
+            withFakes(
               RepaintBoundary(
                 key: boundaryKey,
                 child: MaterialApp(

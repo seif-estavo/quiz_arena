@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../fakes/fake_account.dart';
 import 'font_support.dart';
 
 import 'package:quiz_arena/data/mock/sample_packs.dart';
@@ -26,7 +27,9 @@ Future<void> _mount(
   tester.view.physicalSize = size;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: screen));
+  await tester.pumpWidget(
+    withFakes(MaterialApp(theme: AppTheme.light, home: screen)),
+  );
   await tester.pump();
 }
 

@@ -52,9 +52,13 @@ class _QuestionScreenState extends State<QuestionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final answers = widget.previewQuestion?.options ?? _answers;
+    // The first loaded question; playing through all of them comes next.
+    final loaded = widget.setup.questions.firstOrNull;
+    final answers =
+        widget.previewQuestion?.options ?? loaded?.options ?? _answers;
     final questionText =
         widget.previewQuestion?.text ??
+        loaded?.text ??
         'Sample question: How many sides does a triangle have?';
 
     return Scaffold(

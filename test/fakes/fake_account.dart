@@ -6,8 +6,11 @@ import 'package:provider/provider.dart';
 import 'package:quiz_arena/data/repositories/auth_repository.dart';
 import 'package:quiz_arena/data/repositories/player_repository.dart';
 import 'package:quiz_arena/data/repositories/profile_repository.dart';
+import 'package:quiz_arena/data/repositories/trivia_repository.dart';
 import 'package:quiz_arena/models/player.dart';
 import 'package:quiz_arena/view_models/auth_view_model.dart';
+
+import 'fake_trivia.dart';
 
 /// Accounts kept in memory, standing in for Firebase Auth.
 class FakeAuthRepository implements AuthRepository {
@@ -121,7 +124,17 @@ AuthViewModel fakeAccount([
   profiles: profiles ?? FakeProfileRepository(),
 );
 
-/// Puts the account state above [child], as main.dart does.
-Widget withAccount(Widget child, [FakeAuthRepository? auth]) {
-  return ChangeNotifierProvider(create: (_) => fakeAccount(auth), child: child);
+/// Puts the shared objects above [child], as main.dart does.
+Widget withFakes(
+  Widget child, {
+  FakeAuthRepository? auth,
+  FakeTriviaRepository? trivia,
+}) {
+  return MultiProvider(
+    providers: [
+      Provider<TriviaRepository>.value(value: trivia ?? FakeTriviaRepository()),
+      ChangeNotifierProvider(create: (_) => fakeAccount(auth)),
+    ],
+    child: child,
+  );
 }

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:quiz_arena/app.dart';
+import 'package:quiz_arena/models/trivia_category.dart';
+import 'package:quiz_arena/models/trivia_exception.dart';
 
 import 'fakes/fake_account.dart';
+import 'fakes/fake_trivia.dart';
 
 Finder _field(String label) => find.byWidgetPredicate(
   (widget) => widget is TextField && widget.decoration?.labelText == label,
@@ -16,7 +19,7 @@ Future<void> _tapAndSettle(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> _openSignIn(WidgetTester tester, FakeAuthRepository auth) async {
-  await tester.pumpWidget(withAccount(const MyApp(), auth));
+  await tester.pumpWidget(withFakes(const MyApp(), auth: auth));
   await _tapAndSettle(tester, find.text('Continue'));
 }
 
@@ -27,7 +30,7 @@ void main() {
   testWidgets('Splash opens Sign in, then guest continues to Home', (
     tester,
   ) async {
-    await tester.pumpWidget(withAccount(const MyApp()));
+    await tester.pumpWidget(withFakes(const MyApp()));
 
     expect(find.text('Quiz Arena'), findsOneWidget);
     expect(find.text('Welcome to Quiz Arena'), findsNothing);
@@ -79,7 +82,7 @@ void main() {
     final auth = FakeAuthRepository();
     await auth.register(email: 'a@example.com', password: 'secret1');
     await auth.saveNickname('Yousif');
-    await tester.pumpWidget(withAccount(const MyApp(), auth));
+    await tester.pumpWidget(withFakes(const MyApp(), auth: auth));
 
     await _tapAndSettle(tester, find.text('Continue'));
     expect(find.text('Welcome to Quiz Arena'), findsOneWidget);
@@ -92,5 +95,42 @@ void main() {
     expect(find.text('Welcome back to Quiz Arena'), findsOneWidget);
     expect(auth.currentUser, isNull);
     expect(_canGoBack(tester), isFalse);
+  });
+
+  testWidgets('a new game shows a loaded question', (tester) async {
+    await tester.pumpWidget(withFakes(const MyApp()));
+    await _tapAndSettle(tester, find.text('Continue'));
+    await _tapAndSettle(tester, find.text('Continue as guest'));
+    await _tapAndSettle(tester, find.text('Solo'));
+
+    await _tapAndSettle(
+      tester,
+      find.byType(DropdownButtonFormField<TriviaCategory>),
+    );
+    await _tapAndSettle(tester, find.text('Science').last);
+    await _tapAndSettle(tester, find.byType(DropdownButtonFormField<String>));
+    await _tapAndSettle(tester, find.text('Easy').last);
+    await _tapAndSettle(tester, find.text('Start game'));
+
+    expect(find.text('Which planet is red?'), findsOneWidget);
+    expect(find.text('Mars'), findsOneWidget);
+  });
+
+  testWidgets('setup offers another try when loading fails', (tester) async {
+    final trivia = FakeTriviaRepository()
+      ..failure = const TriviaException(TriviaError.noConnection);
+    await tester.pumpWidget(withFakes(const MyApp(), trivia: trivia));
+    await _tapAndSettle(tester, find.text('Continue'));
+    await _tapAndSettle(tester, find.text('Continue as guest'));
+    await _tapAndSettle(tester, find.text('Solo'));
+    expect(find.text('No internet connection.'), findsOneWidget);
+
+    trivia.failure = null;
+    await _tapAndSettle(tester, find.text('Try again'));
+
+    expect(
+      find.byType(DropdownButtonFormField<TriviaCategory>),
+      findsOneWidget,
+    );
   });
 }
