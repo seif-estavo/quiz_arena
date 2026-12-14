@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/match_record.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 import 'review_screen.dart';
 
 class ResultsScreen extends StatelessWidget {
@@ -16,7 +16,7 @@ class ResultsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Results'),
-        actions: const [VoiceHelpButton()],
+        actions: const [VoiceCommandButton()],
       ),
       body: PageBody(
         child: PageList(

@@ -15,7 +15,7 @@ import '../results/results_screen.dart';
 import '../widgets/answer_option_tile.dart';
 import '../widgets/answer_options_layout.dart';
 import '../widgets/page_body.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 import 'turn_handoff_screen.dart';
 
 class QuestionScreen extends StatelessWidget {
@@ -116,27 +116,48 @@ class _GameViewState extends State<_GameView> {
     setState(() => _isListening = false);
     // Too late: the time ran out or the question changed while listening.
     if (!_isQuestionOpen || key != _questionKey) return;
-    final session = _game.session;
-    final option = words == null
-        ? null
-        : parseSpokenAnswer(
-            words,
-            session.question.options,
-            removed: session.removedOptions,
-          );
-    if (option == null) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            words == null
-                ? 'Nothing heard. Check the microphone permission.'
-                : 'Heard “$words”. Say A, B, C, D or the answer.',
-          ),
+    if (words != null && _handleWords(words)) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          words == null
+              ? 'Nothing heard. Check the microphone permission.'
+              : 'Heard “$words”. Say A, B, C, D or the answer.',
         ),
+      ),
+    );
+  }
+
+  /// Answers or acts on the question. False leaves the words to the
+  /// navigation commands.
+  bool _handleWords(String words) {
+    final session = _game.session;
+    if (_isQuestionOpen && context.read<SettingsViewModel>().voiceAnswers) {
+      final option = parseSpokenAnswer(
+        words,
+        session.question.options,
+        removed: session.removedOptions,
       );
-      return;
+      if (option != null) {
+        _game.answer(option);
+        return true;
+      }
     }
-    _game.answer(option);
+    switch (parseQuestionCommand(words)) {
+      case QuestionCommand.read when _isQuestionOpen:
+        _readAloud();
+      case QuestionCommand.fiftyFifty when _isQuestionOpen:
+        _game.useFiftyFifty();
+      case QuestionCommand.skip when _isQuestionOpen:
+        _game.skip();
+      case QuestionCommand.next when session.isAnswered:
+        _game.next();
+      default:
+        // Only leaving is allowed from here, so a misheard word cannot.
+        final command = parseVoiceCommand(words);
+        return command != VoiceCommand.home && command != VoiceCommand.back;
+    }
+    return true;
   }
 
   void _showResultsWhenDone() {
@@ -176,7 +197,14 @@ class _GameViewState extends State<_GameView> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Question'),
-        actions: const [VoiceHelpButton()],
+        actions: [
+          VoiceCommandButton(
+            onWords: _handleWords,
+            help:
+                'Say A, B, C, D or the answer. You can also say: read '
+                'question, fifty fifty, skip, next, home or back.',
+          ),
+        ],
       ),
       body: PageBody(
         child: SingleChildScrollView(

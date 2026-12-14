@@ -12,7 +12,7 @@ import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
 import '../widgets/responsive_card_layout.dart';
 import '../widgets/streak_tile.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 import 'daily_challenge_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -30,7 +30,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Quiz Arena'),
         actions: [
-          const VoiceHelpButton(),
+          const VoiceCommandButton(),
           IconButton(
             onPressed: () =>
                 _open(context, ProfileScreen(onToggleTheme: onToggleTheme)),

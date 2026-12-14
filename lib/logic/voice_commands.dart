@@ -49,3 +49,56 @@ int? parseSpokenAnswer(
       .toList();
   return inside.length == 1 ? inside.single : null;
 }
+
+/// What can be asked for by voice from the main screens.
+enum VoiceCommand {
+  home,
+  back,
+  solo,
+  passAndPlay,
+  daily,
+  challenges,
+  packs,
+  leaderboards,
+  profile,
+  settings,
+}
+
+/// Checked in this order, so "daily challenge" is not read as "challenge".
+const _commandWords = {
+  VoiceCommand.passAndPlay: ['pass and play', 'pass play', 'multiplayer'],
+  VoiceCommand.daily: ['daily'],
+  VoiceCommand.solo: ['solo', 'so low'],
+  VoiceCommand.leaderboards: ['leaderboard', 'leaderboards', 'leader board'],
+  VoiceCommand.challenges: ['challenge', 'challenges'],
+  VoiceCommand.packs: ['pack', 'packs'],
+  VoiceCommand.profile: ['profile'],
+  VoiceCommand.settings: ['setting', 'settings'],
+  VoiceCommand.home: ['home'],
+  VoiceCommand.back: ['back'],
+};
+
+/// The screen named in what was said, such as "open my profile".
+VoiceCommand? parseVoiceCommand(String words) {
+  final said = ' ${_normalise(words)} ';
+  for (final MapEntry(key: command, value: phrases) in _commandWords.entries) {
+    if (phrases.any((phrase) => said.contains(' $phrase '))) return command;
+  }
+  return null;
+}
+
+/// What can be done to the question on screen, besides answering it.
+enum QuestionCommand { read, fiftyFifty, skip, next }
+
+QuestionCommand? parseQuestionCommand(String words) {
+  return switch (_normalise(words)) {
+    'read' ||
+    'read question' ||
+    'read the question' ||
+    'repeat' => QuestionCommand.read,
+    'fifty fifty' || '50 50' || '5050' => QuestionCommand.fiftyFifty,
+    'skip' || 'skip question' => QuestionCommand.skip,
+    'next' || 'next question' || 'finish' => QuestionCommand.next,
+    _ => null,
+  };
+}

@@ -14,6 +14,7 @@ import '../../view_models/setup_view_model.dart';
 import '../game/question_screen.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
+import '../widgets/voice_command_button.dart';
 
 class DailyChallengeScreen extends StatelessWidget {
   const DailyChallengeScreen({super.key});
@@ -101,7 +102,10 @@ class _DailyState extends State<_Daily> {
         : _categoryFor(today, viewModel.categories);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Daily challenge')),
+      appBar: AppBar(
+        title: const Text('Daily challenge'),
+        actions: const [VoiceCommandButton()],
+      ),
       body: PageBody(
         child: PageList(
           children: [

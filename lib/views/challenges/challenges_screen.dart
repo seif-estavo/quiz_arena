@@ -7,6 +7,7 @@ import '../../view_models/auth_view_model.dart';
 import '../../view_models/challenges_view_model.dart';
 import '../widgets/challenge_tile.dart';
 import '../widgets/page_body.dart';
+import '../widgets/voice_command_button.dart';
 import 'challenge_details_screen.dart';
 import 'create_challenge_screen.dart';
 
@@ -18,7 +19,10 @@ class ChallengesScreen extends StatelessWidget {
     final uid = context.watch<AuthViewModel>().player?.firebaseUid;
     if (uid == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Friend challenges')),
+        appBar: AppBar(
+          title: const Text('Friend challenges'),
+          actions: const [VoiceCommandButton()],
+        ),
         body: const PageBody(
           child: Center(child: Text('Sign in to challenge your friends.')),
         ),
@@ -43,6 +47,7 @@ class _Challenges extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Friend challenges'),
         actions: [
+          const VoiceCommandButton(),
           IconButton(
             onPressed: () {
               Navigator.push(

@@ -196,4 +196,28 @@ void main() {
 
     expect(find.textContaining('Correct!'), findsOneWidget);
   });
+
+  testWidgets('screens open and close by voice', (tester) async {
+    final voice = FakeVoiceService();
+    await tester.pumpWidget(withFakes(const MyApp(), voice: voice));
+    await _tapAndSettle(tester, find.text('Continue'));
+    await _tapAndSettle(tester, find.text('Continue as guest'));
+
+    Future<void> say(String words) async {
+      voice.heard = words;
+      await _tapAndSettle(tester, find.byTooltip('Voice command help').last);
+      await _tapAndSettle(tester, find.text('Speak'));
+    }
+
+    await say('open settings');
+    expect(find.text('Dark mode'), findsOneWidget);
+    await say('go back');
+    expect(find.text('Welcome to Quiz Arena'), findsOneWidget);
+    await say('question packs');
+    expect(find.text('Question packs'), findsOneWidget);
+    await say('home');
+    expect(find.text('Welcome to Quiz Arena'), findsOneWidget);
+    await say('purple elephant');
+    expect(find.textContaining('not a command'), findsOneWidget);
+  });
 }

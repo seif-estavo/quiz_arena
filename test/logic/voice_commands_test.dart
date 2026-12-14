@@ -34,4 +34,21 @@ void main() {
     expect(parseSpokenAnswer('sea', options), 3);
     expect(parseSpokenAnswer('option C', options), 2);
   });
+
+  test('screens are opened by name', () {
+    expect(parseVoiceCommand('Open my profile'), VoiceCommand.profile);
+    expect(parseVoiceCommand('daily challenge'), VoiceCommand.daily);
+    expect(parseVoiceCommand('challenges'), VoiceCommand.challenges);
+    expect(parseVoiceCommand('pass and play'), VoiceCommand.passAndPlay);
+    expect(parseVoiceCommand('question packs'), VoiceCommand.packs);
+    expect(parseVoiceCommand('go back'), VoiceCommand.back);
+    expect(parseVoiceCommand('package holiday'), isNull);
+  });
+
+  test('question commands must be said on their own', () {
+    expect(parseQuestionCommand('Read question'), QuestionCommand.read);
+    expect(parseQuestionCommand('50/50'), QuestionCommand.fiftyFifty);
+    expect(parseQuestionCommand('skip'), QuestionCommand.skip);
+    expect(parseQuestionCommand('the next one is C'), isNull);
+  });
 }

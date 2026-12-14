@@ -6,6 +6,7 @@ import '../../view_models/settings_view_model.dart';
 import '../auth/login_screen.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
+import '../widgets/voice_command_button.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.onToggleTheme});
@@ -32,7 +33,10 @@ class SettingsScreen extends StatelessWidget {
     final settings = context.watch<SettingsViewModel>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        title: const Text('Settings'),
+        actions: const [VoiceCommandButton()],
+      ),
       body: PageBody(
         child: PageList(
           children: [

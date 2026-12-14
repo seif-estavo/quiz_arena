@@ -13,7 +13,7 @@ import '../game/question_screen.dart';
 import '../widgets/category_field.dart';
 import '../widgets/page_body.dart';
 import '../widgets/player_names_editor.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 
 class GameSetupScreen extends StatelessWidget {
   const GameSetupScreen({super.key, this.mode = GameMode.solo});
@@ -106,7 +106,7 @@ class _GameSetupFormState extends State<_GameSetupForm> {
 
     return Scaffold(
       appBar: AppBar(
-        actions: const [VoiceHelpButton()],
+        actions: const [VoiceCommandButton()],
         title: Text(
           widget.mode == GameMode.solo
               ? 'Solo game setup'

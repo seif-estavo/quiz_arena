@@ -7,7 +7,7 @@ import '../../theme/app_spacing.dart';
 import '../../view_models/auth_view_model.dart';
 import '../../view_models/packs_view_model.dart';
 import '../widgets/page_body.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 import 'pack_details_screen.dart';
 import 'pack_editor_screen.dart';
 
@@ -56,7 +56,7 @@ class _Packs extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Question packs'),
         actions: [
-          const VoiceHelpButton(),
+          const VoiceCommandButton(),
           IconButton(
             onPressed: () => _open(context, const PackEditorScreen()),
             icon: const Icon(Icons.add),

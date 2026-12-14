@@ -7,7 +7,7 @@ import '../../view_models/auth_view_model.dart';
 import '../../view_models/leaderboard_view_model.dart';
 import '../widgets/leaderboard_row.dart';
 import '../widgets/page_body.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 
 class LeaderboardsScreen extends StatelessWidget {
   const LeaderboardsScreen({super.key});
@@ -19,7 +19,7 @@ class LeaderboardsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Leaderboards'),
-        actions: const [VoiceHelpButton()],
+        actions: const [VoiceCommandButton()],
       ),
       body: PageBody(
         child: isGuest

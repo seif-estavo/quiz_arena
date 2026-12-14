@@ -7,7 +7,7 @@ import '../challenges/challenges_screen.dart';
 import '../settings/settings_screen.dart';
 import '../widgets/page_body.dart';
 import '../widgets/page_list.dart';
-import '../widgets/voice_help_button.dart';
+import '../widgets/voice_command_button.dart';
 import 'accuracy_view.dart';
 import 'match_history_screen.dart';
 
@@ -47,7 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         title: const Text('Profile'),
         actions: [
-          const VoiceHelpButton(),
+          const VoiceCommandButton(),
           IconButton(
             onPressed: () =>
                 _open(SettingsScreen(onToggleTheme: widget.onToggleTheme)),

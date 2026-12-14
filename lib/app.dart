@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'data/local/preferences_source.dart';
 import 'theme/app_theme.dart';
 import 'views/splash/splash_screen.dart';
+import 'views/widgets/theme_toggle.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({
@@ -50,6 +51,8 @@ class _MyAppState extends State<MyApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
+      builder: (context, child) =>
+          ThemeToggle(toggle: _toggleTheme, child: child!),
       home: SplashScreen(onToggleTheme: _toggleTheme),
     );
   }
