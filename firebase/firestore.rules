@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nothing is shared yet, so nobody can read or write. Each feature opens
+    // only what it needs.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
