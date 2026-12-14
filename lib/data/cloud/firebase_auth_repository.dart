@@ -15,25 +15,28 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<AuthUser> register({
-    required String email,
-    required String password,
-    required String nickname,
-  }) {
+  Future<AuthUser> register({required String email, required String password}) {
     return _translateErrors(() async {
       final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-      final user = credential.user!;
-      try {
-        await user.updateDisplayName(nickname);
-      } on FirebaseAuthException {
-        // The account already exists at this point, so registration still
-        // succeeded. The nickname is saved on this phone either way.
-      }
-      return AuthUser(uid: user.uid, nickname: nickname);
+      return AuthUser(uid: credential.user!.uid);
     });
+  }
+
+  @override
+  Future<void> saveNickname(String nickname) async {
+    try {
+      await _auth.currentUser?.updateDisplayName(nickname);
+    } on FirebaseAuthException {
+      // Not fatal: without it, the next sign-in reads the profile again.
+    }
+  }
+
+  @override
+  Future<void> deleteAccount() {
+    return _translateErrors(() async => _auth.currentUser?.delete());
   }
 
   @override

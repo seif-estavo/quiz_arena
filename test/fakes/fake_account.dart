@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'package:quiz_arena/data/repositories/auth_repository.dart';
 import 'package:quiz_arena/data/repositories/player_repository.dart';
+import 'package:quiz_arena/data/repositories/profile_repository.dart';
 import 'package:quiz_arena/models/player.dart';
 import 'package:quiz_arena/view_models/auth_view_model.dart';
 
@@ -13,6 +14,7 @@ class FakeAuthRepository implements AuthRepository {
   final _passwords = <String, String>{};
   final _users = <String, AuthUser>{};
   final resetRequests = <String>[];
+  int _created = 1;
 
   /// When set, sign-in waits for it, so a test can look at the busy state.
   Completer<void>? hold;
@@ -24,17 +26,33 @@ class FakeAuthRepository implements AuthRepository {
   Future<AuthUser> register({
     required String email,
     required String password,
-    required String nickname,
   }) async {
     if (_users.containsKey(email)) {
       throw const AuthFailure('An account with this email already exists.');
     }
     _passwords[email] = password;
-    return currentUser = _users[email] = AuthUser(
-      uid: 'uid-${_users.length + 1}',
+    return currentUser = _users[email] = AuthUser(uid: 'account-${_created++}');
+  }
+
+  @override
+  Future<void> saveNickname(String nickname) async {
+    final email = _emailOf(currentUser!);
+    currentUser = _users[email] = AuthUser(
+      uid: currentUser!.uid,
       nickname: nickname,
     );
   }
+
+  @override
+  Future<void> deleteAccount() async {
+    final email = _emailOf(currentUser!);
+    _users.remove(email);
+    _passwords.remove(email);
+    currentUser = null;
+  }
+
+  String _emailOf(AuthUser user) =>
+      _users.entries.firstWhere((entry) => entry.value.uid == user.uid).key;
 
   @override
   Future<AuthUser> signIn({
@@ -56,6 +74,28 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> signOut() async => currentUser = null;
 }
 
+/// Reserved nicknames kept in memory, standing in for Firestore.
+class FakeProfileRepository implements ProfileRepository {
+  final _owners = <String, String>{};
+  final _names = <String, String>{};
+
+  @override
+  Future<void> claimNickname({
+    required String uid,
+    required String nickname,
+  }) async {
+    final key = nickname.toLowerCase();
+    if (_owners.containsKey(key) && _owners[key] != uid) {
+      throw const AuthFailure('That nickname is taken.');
+    }
+    _owners[key] = uid;
+    _names[uid] = nickname;
+  }
+
+  @override
+  Future<String?> nicknameOf(String uid) async => _names[uid];
+}
+
 class FakePlayerRepository implements PlayerRepository {
   @override
   Future<Player> guest() async =>
@@ -72,9 +112,13 @@ class FakePlayerRepository implements PlayerRepository {
   }) async => Player(id: 'guest-1', nickname: nickname, firebaseUid: uid);
 }
 
-AuthViewModel fakeAccount([FakeAuthRepository? auth]) => AuthViewModel(
+AuthViewModel fakeAccount([
+  FakeAuthRepository? auth,
+  FakeProfileRepository? profiles,
+]) => AuthViewModel(
   auth: auth ?? FakeAuthRepository(),
   players: FakePlayerRepository(),
+  profiles: profiles ?? FakeProfileRepository(),
 );
 
 /// Puts the account state above [child], as main.dart does.

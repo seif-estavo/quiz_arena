@@ -2,14 +2,20 @@ import 'package:flutter/foundation.dart';
 
 import '../data/repositories/auth_repository.dart';
 import '../data/repositories/player_repository.dart';
+import '../data/repositories/profile_repository.dart';
 import '../models/player.dart';
 
 /// Who is playing, and the state of the sign-in forms.
 class AuthViewModel extends ChangeNotifier {
-  AuthViewModel({required this._auth, required this._players});
+  AuthViewModel({
+    required this._auth,
+    required this._players,
+    required this._profiles,
+  });
 
   final AuthRepository _auth;
   final PlayerRepository _players;
+  final ProfileRepository _profiles;
 
   Player? _player;
   bool _isBusy = false;
@@ -26,7 +32,7 @@ class AuthViewModel extends ChangeNotifier {
     return _run(() async {
       _player = await _players.forAccount(
         uid: user.uid,
-        nickname: user.nickname,
+        nickname: await _nicknameFor(user),
       );
     });
   }
@@ -36,16 +42,21 @@ class AuthViewModel extends ChangeNotifier {
     required String email,
     required String password,
   }) {
+    final name = nickname.trim();
     return _run(() async {
       final user = await _auth.register(
         email: email.trim(),
         password: password,
-        nickname: nickname.trim(),
       );
-      _player = await _players.claimGuest(
-        uid: user.uid,
-        nickname: nickname.trim(),
-      );
+      try {
+        await _profiles.claimNickname(uid: user.uid, nickname: name);
+      } on AuthFailure {
+        // Free the email again, so the player can retry with another name.
+        await _auth.deleteAccount();
+        rethrow;
+      }
+      await _auth.saveNickname(name);
+      _player = await _players.claimGuest(uid: user.uid, nickname: name);
     });
   }
 
@@ -54,7 +65,7 @@ class AuthViewModel extends ChangeNotifier {
       final user = await _auth.signIn(email: email.trim(), password: password);
       _player = await _players.forAccount(
         uid: user.uid,
-        nickname: user.nickname,
+        nickname: await _nicknameFor(user),
       );
     });
   }
@@ -74,6 +85,18 @@ class AuthViewModel extends ChangeNotifier {
       await _auth.signOut();
       _player = null;
     });
+  }
+
+  Future<String> _nicknameFor(AuthUser user) async {
+    if (user.nickname != null) return user.nickname!;
+    // Registration was cut off, for example by the app closing.
+    var name = await _profiles.nicknameOf(user.uid);
+    if (name == null) {
+      name = 'Player ${user.uid.substring(0, 6)}';
+      await _profiles.claimNickname(uid: user.uid, nickname: name);
+    }
+    await _auth.saveNickname(name);
+    return name;
   }
 
   /// Runs one action at a time and turns failures into a message.

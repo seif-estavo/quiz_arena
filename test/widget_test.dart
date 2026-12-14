@@ -77,11 +77,8 @@ void main() {
     tester,
   ) async {
     final auth = FakeAuthRepository();
-    await auth.register(
-      email: 'a@example.com',
-      password: 'secret1',
-      nickname: 'Yousif',
-    );
+    await auth.register(email: 'a@example.com', password: 'secret1');
+    await auth.saveNickname('Yousif');
     await tester.pumpWidget(withAccount(const MyApp(), auth));
 
     await _tapAndSettle(tester, find.text('Continue'));

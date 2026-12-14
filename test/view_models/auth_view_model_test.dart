@@ -3,17 +3,20 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:quiz_arena/data/cloud/firebase_auth_repository.dart';
+import 'package:quiz_arena/logic/input_validators.dart';
 import 'package:quiz_arena/view_models/auth_view_model.dart';
 
 import '../fakes/fake_account.dart';
 
 void main() {
   late FakeAuthRepository auth;
+  late FakeProfileRepository profiles;
   late AuthViewModel account;
 
   setUp(() {
     auth = FakeAuthRepository();
-    account = fakeAccount(auth);
+    profiles = FakeProfileRepository();
+    account = fakeAccount(auth, profiles);
   });
 
   Future<bool> register() => account.register(
@@ -72,6 +75,50 @@ void main() {
     await account.signOut();
 
     expect(await fakeAccount(auth).restoreSession(), isFalse);
+  });
+
+  test('a taken nickname is refused and the email stays free', () async {
+    await register();
+    await account.signOut();
+
+    final second = await account.register(
+      nickname: 'YOUSIF',
+      email: 'b@example.com',
+      password: 'secret1',
+    );
+
+    expect(second, isFalse);
+    expect(account.errorMessage, 'That nickname is taken.');
+    expect(auth.currentUser, isNull);
+    expect(
+      await account.register(
+        nickname: 'Other',
+        email: 'b@example.com',
+        password: 'secret1',
+      ),
+      isTrue,
+    );
+  });
+
+  test('an interrupted registration gets a nickname at sign-in', () async {
+    await auth.register(email: 'a@example.com', password: 'secret1');
+    await auth.signOut();
+
+    expect(
+      await account.signIn(email: 'a@example.com', password: 'secret1'),
+      isTrue,
+    );
+    expect(account.player!.nickname, 'Player accoun');
+    expect(await profiles.nicknameOf('account-1'), 'Player accoun');
+  });
+
+  test('nicknames allow other alphabets but not symbols', () {
+    for (final name in ['Yousif', 'يوسف', 'Quiz Fan_2']) {
+      expect(InputValidators.validateNickname(name), isNull, reason: name);
+    }
+    for (final name in ['a/b', 'two  spaces', '!!!', '..']) {
+      expect(InputValidators.validateNickname(name), isNotNull, reason: name);
+    }
   });
 
   test('Firebase codes do not reveal whether an email is registered', () {

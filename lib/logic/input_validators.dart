@@ -1,4 +1,9 @@
 class InputValidators {
+  static final _nicknamePattern = RegExp(
+    r'^[\p{L}\p{N}_]+( [\p{L}\p{N}_]+)*$',
+    unicode: true,
+  );
+
   static String? validateRequiredText(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'This field is required';
@@ -57,10 +62,13 @@ class InputValidators {
   }
 
   static String? validateNickname(String? value) {
-    // Length only; account-level uniqueness will be enforced with Firebase.
+    // Matches the Firestore rules, which also keep nicknames unique.
     final nickname = value?.trim() ?? '';
     if (nickname.length < 3 || nickname.length > 15) {
       return 'Nickname must have 3–15 characters';
+    }
+    if (!_nicknamePattern.hasMatch(nickname)) {
+      return 'Use letters, numbers, _ and single spaces';
     }
     return null;
   }
