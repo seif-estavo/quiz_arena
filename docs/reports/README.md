@@ -14,7 +14,7 @@ The report is not proof of LMS submission. Read `docs/MS1_REVIEW.md` before tagg
 
 ## MS2 document package
 
-- `MS2_Quiz_Arena.docx` / `MS2_Quiz_Arena.pdf`: second-milestone report in the same style as MS1: phone screenshots of every screen in both themes (taken from an emulator running the real app), the Dart source of `lib/`, the Firestore rules, and the list of test scenarios with the results of the last `scripts/run_all_tests.sh` run.
+- `MS2_Quiz_Arena.docx` / `MS2_Quiz_Arena.pdf`: second-milestone report in the same style as MS1: phone screenshots of every screen in both themes (taken from an emulator running the real app), the Dart source of this milestone (Dio client, Firebase, SQLite, sync, models, view-models and the entry and sign-in screens; not the other screens, voice or notifications), the Firestore rules, and the list of test scenarios with the results of the last `scripts/run_all_tests.sh` run.
 - `snapshot_ms2.json`: source hashes, commit and test run used.
 - Generator: `scripts/build_ms2_report.py` (needs `python-docx`; PDF made with LibreOffice `soffice --headless --convert-to pdf`). Screenshots are in `evidence/MS2/android/`.
 - The document was assembled by a script from the code, the screenshots and the test results. Read it before submitting; the tables in sections 2 to 6 are written descriptions of the code.

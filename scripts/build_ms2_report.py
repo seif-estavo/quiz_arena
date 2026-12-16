@@ -138,7 +138,18 @@ dark = sorted(p.stem for p in (SHOTS / 'dark').glob('*.png'))
 ids = sorted(s[0] for s in SCREENS)
 assert light == ids and dark == ids, ('Screenshot sets differ', set(ids) ^ set(light), set(ids) ^ set(dark))
 
-source_files = sorted(p for p in (ROOT / 'lib').rglob('*.dart') if p.name != 'firebase_options.dart')
+# The code of this milestone: the API client, Firebase sign-in, the database,
+# the offline queue and the view-models, plus the entry files and the screens
+# that start the app and sign in. The other screens and widgets were in the MS1
+# report; voice, notifications and reminders belong to a later requirement.
+IN_SCOPE = ('lib/main.dart', 'lib/app.dart', 'lib/config/', 'lib/data/', 'lib/models/', 'lib/view_models/',
+            'lib/logic/', 'lib/views/splash/', 'lib/views/auth/', 'lib/views/home/home_screen.dart')
+LATER = ('lib/firebase_options.dart', 'lib/logic/voice_commands.dart', 'lib/logic/reminders.dart',
+         'lib/logic/challenge_events.dart', 'lib/view_models/settings_view_model.dart',
+         'lib/data/repositories/settings_repository.dart', 'lib/data/local/preferences_settings.dart')
+source_files = sorted(
+    p for p in (ROOT / 'lib').rglob('*.dart')
+    if str(p.relative_to(ROOT)).startswith(IN_SCOPE) and str(p.relative_to(ROOT)) not in LATER)
 source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
 commit = git('rev-parse', '--short', 'HEAD')
 dirty = bool(git('status', '--short', '--', 'lib', 'firebase', 'scripts', 'test', 'integration_test'))
@@ -216,9 +227,13 @@ heading('1  Milestone scope')
 para('This second milestone presents navigation to all pages with their content, the configured Dio client with its '
      'interceptors, Firebase sign-in and the database integration (requirements 2 and 3).')
 para('The screenshots in Section 9 come from the application running on an Android emulator, with live Open Trivia DB '
-     'questions and the project’s Firebase services. The source in Appendix A is the whole lib folder of the repository '
-     'at commit ' + commit + ('' if not dirty else ' plus uncommitted changes') + ', so it also contains gameplay, '
-     'voice and notification code written after the scope of this milestone.')
+     'questions and the project’s Firebase services.')
+para('Appendix A lists the code of this milestone, taken from the repository at commit ' + commit +
+     ('' if not dirty else ' plus uncommitted changes') + ': the entry files, the environment settings, the Dio client '
+     'and its interceptors, the Firebase and SQLite data sources, the repositories and sync queue, the models, '
+     'the view-models, the game and ranking rules, and the splash, sign-in and home screens. The other screens and the '
+     'shared widgets were listed in the MS1 report. Voice, notifications and reminders belong to a later requirement. '
+     'main.dart is listed whole, so it also sets those up.')
 
 heading('2  Dio client and interceptors')
 table(['Concern', 'Actual implementation'], [
@@ -328,7 +343,7 @@ for screen_id, title, src, what in SCREENS:
 
 DOC.add_page_break()
 heading('Appendix A  Dart source code')
-para('The application Dart source (lib folder, without the generated firebase_options.dart), organized by relative filename, with line numbers for reference.')
+para('The Dart source of this milestone (see Section 1), organized by relative filename, with line numbers for reference.')
 for path in source_files:
     heading(str(path.relative_to(ROOT)), 2)
     for n, line in enumerate(path.read_text().splitlines(), 1):
