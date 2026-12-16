@@ -11,6 +11,8 @@ cd "$(dirname "$0")/.."
 
 app=com.example.quiz_arena
 apk=build/app/outputs/flutter-apk/app-debug.apk
+# A copy, because the integration run overwrites $apk with its test build.
+app_apk=build/app/outputs/flutter-apk/app-under-test.apk
 out="test-results/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$out"
 summary="$out/summary.txt"
@@ -83,18 +85,26 @@ if [ -z "$device" ]; then
   failed=1
 else
   echo "Device: $device"
-  step build flutter build apk --debug --no-pub
+  build() { flutter build apk --debug --no-pub && cp "$apk" "$app_apk"; }
+  step build build
   # -g grants the permissions, so no dialog waits for a tap.
-  step install adb -s "$device" install -r -g "$apk"
+  step install adb -s "$device" install -r -g "$app_apk"
   step integration flutter test --no-pub integration_test -d "$device" \
     --file-reporter="json:$out/integration.json"
 
   # The integration run removes the app, so install it again and start it.
+  # The database file shows that the app's own start-up code ran.
   smoke() {
-    adb -s "$device" install -r -g "$apk" &&
+    adb -s "$device" install -r -g "$app_apk" &&
+      adb -s "$device" shell pm clear "$app" &&
       adb -s "$device" logcat -c &&
-      adb -s "$device" shell am start -W -n "$app/.MainActivity" &&
-      sleep 10 &&
+      adb -s "$device" shell am start -W -n "$app/.MainActivity" || return 1
+    for _ in $(seq 30); do
+      adb -s "$device" shell run-as "$app" ls databases/quiz_arena.db \
+        >/dev/null 2>&1 && break
+      sleep 2
+    done
+    adb -s "$device" shell run-as "$app" ls databases/quiz_arena.db &&
       adb -s "$device" shell pidof "$app" &&
       ! adb -s "$device" logcat -d | grep -E "FATAL EXCEPTION|Unhandled Exception"
   }
