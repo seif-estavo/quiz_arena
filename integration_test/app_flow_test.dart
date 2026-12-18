@@ -105,7 +105,7 @@ void main() {
     );
 
     // Register.
-    await _tap(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tap(tester, find.text('Create an account'));
     Finder field(String label) => find.byWidgetPredicate(
       (widget) => widget is TextField && widget.decoration?.labelText == label,

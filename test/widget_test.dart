@@ -21,7 +21,7 @@ Future<void> _tapAndSettle(WidgetTester tester, Finder finder) async {
 
 Future<void> _openSignIn(WidgetTester tester, FakeAuthRepository auth) async {
   await tester.pumpWidget(withFakes(const MyApp(), auth: auth));
-  await _tapAndSettle(tester, find.text('Continue'));
+  await tester.pumpAndSettle(); // the splash moves on by itself
 }
 
 bool _canGoBack(WidgetTester tester) =>
@@ -36,7 +36,10 @@ void main() {
     expect(find.text('Quiz Arena'), findsOneWidget);
     expect(find.text('Welcome to Quiz Arena'), findsNothing);
 
-    await _tapAndSettle(tester, find.text('Continue'));
+    // The splash stays for two seconds, then opens Sign in without a tap.
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Sign in'), findsNothing);
+    await tester.pumpAndSettle();
     expect(find.text('Sign in'), findsNWidgets(2));
 
     await _tapAndSettle(tester, find.text('Continue as guest'));
@@ -85,7 +88,7 @@ void main() {
     await auth.saveNickname('Yousif');
     await tester.pumpWidget(withFakes(const MyApp(), auth: auth));
 
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     expect(find.text('Welcome to Quiz Arena'), findsOneWidget);
 
     await _tapAndSettle(tester, find.byTooltip('Profile'));
@@ -100,7 +103,7 @@ void main() {
 
   testWidgets('a new game shows a loaded question', (tester) async {
     await tester.pumpWidget(withFakes(const MyApp()));
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tapAndSettle(tester, find.text('Continue as guest'));
     await _tapAndSettle(tester, find.text('Solo'));
 
@@ -121,7 +124,7 @@ void main() {
     final trivia = FakeTriviaRepository()
       ..failure = const TriviaException(TriviaError.noConnection);
     await tester.pumpWidget(withFakes(const MyApp(), trivia: trivia));
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tapAndSettle(tester, find.text('Continue as guest'));
     await _tapAndSettle(tester, find.text('Solo'));
     expect(find.text('No internet connection.'), findsOneWidget);
@@ -137,7 +140,7 @@ void main() {
 
   testWidgets('a created pack appears and can be played', (tester) async {
     await tester.pumpWidget(withFakes(const MyApp()));
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tapAndSettle(tester, find.text('Continue as guest'));
     await _tapAndSettle(tester, find.text('Custom pack'));
     await _tapAndSettle(tester, find.byTooltip('Create pack'));
@@ -166,7 +169,7 @@ void main() {
 
   testWidgets('the daily challenge can be played once', (tester) async {
     await tester.pumpWidget(withFakes(const MyApp()));
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tapAndSettle(tester, find.text('Continue as guest'));
     await _tapAndSettle(tester, find.text('Daily challenge'));
 
@@ -183,7 +186,7 @@ void main() {
   testWidgets('a question is read aloud and answered by voice', (tester) async {
     final voice = FakeVoiceService()..heard = 'option A';
     await tester.pumpWidget(withFakes(const MyApp(), voice: voice));
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tapAndSettle(tester, find.text('Continue as guest'));
     await _tapAndSettle(tester, find.text('Daily challenge'));
     await _tapAndSettle(tester, find.text('Play today’s challenge'));
@@ -200,7 +203,7 @@ void main() {
   testWidgets('screens open and close by voice', (tester) async {
     final voice = FakeVoiceService();
     await tester.pumpWidget(withFakes(const MyApp(), voice: voice));
-    await _tapAndSettle(tester, find.text('Continue'));
+    await tester.pumpAndSettle(); // the splash moves on by itself
     await _tapAndSettle(tester, find.text('Continue as guest'));
 
     Future<void> say(String words) async {

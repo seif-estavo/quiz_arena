@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,21 +9,43 @@ import '../auth/login_screen.dart';
 import '../home/home_screen.dart';
 import '../widgets/page_body.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.onToggleTheme});
 
   final VoidCallback onToggleTheme;
 
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  // How long the logo and loading animation stay on screen.
+  static const _shownFor = Duration(seconds: 2);
+
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(_shownFor, _continue);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   // A player who is still signed in goes straight to Home.
-  Future<void> _continue(BuildContext context) async {
+  Future<void> _continue() async {
     final signedIn = await context.read<AuthViewModel>().restoreSession();
-    if (!context.mounted) return;
+    if (!mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute<void>(
         builder: (context) => signedIn
-            ? HomeScreen(onToggleTheme: onToggleTheme)
-            : LoginScreen(onToggleTheme: onToggleTheme),
+            ? HomeScreen(onToggleTheme: widget.onToggleTheme)
+            : LoginScreen(onToggleTheme: widget.onToggleTheme),
       ),
     );
   }
@@ -62,10 +86,6 @@ class SplashScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const CircularProgressIndicator(),
-                ElevatedButton(
-                  onPressed: () => _continue(context),
-                  child: const Text('Continue'),
-                ),
               ],
             ),
           ),
