@@ -5,7 +5,7 @@
   "captures": [
     {
       "id": "splash",
-      "path": "evidence/MS1/android/splash.png",
+      "path": "submissions/MS1/screenshots/android/splash.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Quiz Arena",
@@ -15,7 +15,7 @@
     },
     {
       "id": "login",
-      "path": "evidence/MS1/android/login.png",
+      "path": "submissions/MS1/screenshots/android/login.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Sign in",
@@ -28,7 +28,7 @@
     },
     {
       "id": "register",
-      "path": "evidence/MS1/android/register.png",
+      "path": "submissions/MS1/screenshots/android/register.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Back",
@@ -39,7 +39,7 @@
     },
     {
       "id": "recovery",
-      "path": "evidence/MS1/android/recovery.png",
+      "path": "submissions/MS1/screenshots/android/recovery.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Back",
@@ -51,7 +51,7 @@
     },
     {
       "id": "home_before_toggle",
-      "path": "evidence/MS1/android/home_before_toggle.png",
+      "path": "submissions/MS1/screenshots/android/home_before_toggle.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Quiz Arena",
@@ -70,7 +70,7 @@
     },
     {
       "id": "home_after_toggle",
-      "path": "evidence/MS1/android/home_after_toggle.png",
+      "path": "submissions/MS1/screenshots/android/home_after_toggle.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Quiz Arena",
@@ -89,7 +89,7 @@
     },
     {
       "id": "profile",
-      "path": "evidence/MS1/android/profile.png",
+      "path": "submissions/MS1/screenshots/android/profile.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Back",
@@ -106,7 +106,7 @@
     },
     {
       "id": "settings",
-      "path": "evidence/MS1/android/settings.png",
+      "path": "submissions/MS1/screenshots/android/settings.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Back",
@@ -123,7 +123,7 @@
     },
     {
       "id": "daily",
-      "path": "evidence/MS1/android/daily.png",
+      "path": "submissions/MS1/screenshots/android/daily.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Back",
@@ -136,7 +136,7 @@
     },
     {
       "id": "question_preview",
-      "path": "evidence/MS1/android/question_preview.png",
+      "path": "submissions/MS1/screenshots/android/question_preview.png",
       "type": "Actual Android phone screenshot",
       "visible_text": [
         "Back",

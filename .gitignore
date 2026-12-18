@@ -53,3 +53,10 @@ app.*.map.json
 
 # Logs of scripts/run_all_tests.sh
 /test-results/
+
+# Python caches of the report scripts
+__pycache__/
+
+# Word/LibreOffice lock files
+~$*
+.~lock.*#

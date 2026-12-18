@@ -180,7 +180,7 @@ void main() {
   if (_capture || _extraLayouts) setUpAll(loadMs1Fonts);
   if (_capture) {
     tearDownAll(() {
-      File('evidence/MS1/rendered/manifest.json').writeAsStringSync(
+      File('submissions/MS1/screenshots/rendered/manifest.json').writeAsStringSync(
         const JsonEncoder.withIndent('  ').convert({
           'capture_type': 'Actual Flutter widget-test render, not an Android device screenshot',
           'viewports': {
@@ -254,7 +254,7 @@ void main() {
               final bytes = await image.toByteData(
                 format: ui.ImageByteFormat.png,
               );
-              final path = 'evidence/MS1/rendered/$id.png';
+              final path = 'submissions/MS1/screenshots/rendered/$id.png';
               File(path).parent.createSync(recursive: true);
               await File(path).writeAsBytes(bytes!.buffer.asUint8List());
               image.dispose();

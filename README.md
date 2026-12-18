@@ -81,28 +81,6 @@ Results and shared-pack changes are saved in SQLite first and uploaded by the ap
 - Scores are reported by the app; the rules limit their range but cannot prove them.
 - The app id is still `com.example.quiz_arena`, and the release build is signed with the debug key.
 
-## MS1 document and evidence (first milestone, older snapshot)
+## Milestone submissions
 
-- [MS1 review checklist](docs/MS1_REVIEW.md)
-- [MS1 Word document](docs/reports/MS1_Quiz_Arena.docx)
-- [MS1 PDF](docs/reports/MS1_Quiz_Arena.pdf)
-- [Component inventory](docs/component-inventory.md)
-- [Screenshot matrix](docs/MS1_SCREENSHOTS.md)
-- [Source/capture metadata](docs/reports/snapshot.json)
-
-Screenshots in the rendered matrix are real Flutter widget renders at documented phone/tablet viewports. `evidence/MS1/android/` separately records an actual Android build/device smoke check. Read the logs/status rather than inferring completion from the presence of a folder.
-
-## MS1 checks
-
-```bash
-bash scripts/check_ms1.sh
-```
-
-Include regeneration of all phone/tablet light/dark UI images:
-
-```bash
-bash scripts/check_ms1.sh --capture
-```
-
-Logs go to `evidence/MS1/checks/`. Tests run serially to limit resource use. This is an MS1 helper, not the final project's required complete adb regression package.
-
+The submitted MS1 and MS2 reports and their screenshots are in [`submissions/`](submissions/README.md).

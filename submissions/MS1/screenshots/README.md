@@ -1,6 +1,6 @@
 # MS1 screenshot matrix
 
-See `evidence/MS1/rendered/manifest.json` for the generated files. Each screen/state has phone light, phone dark, tablet light and tablet dark. Actual Android phone evidence is stored separately.
+See `rendered/manifest.json` for the generated files. Each screen/state has phone light, phone dark, tablet light and tablet dark. Actual Android phone evidence is stored separately.
 
 - splash: Splash
 - login: Login
